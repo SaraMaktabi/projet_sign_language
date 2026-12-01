@@ -7,6 +7,7 @@ import os
 import httpx
 import pandas as pd
 import streamlit as st
+
 from maintai.client import APIError, MaintaiClient
 from maintai.config import FEATURES, get_settings
 

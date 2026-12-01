@@ -2,6 +2,7 @@ import json
 
 import mlflow
 import mlflow.sklearn
+
 from maintai.config import FEATURES, get_settings
 from maintai.tracking import EXPERIMENT, file_md5
 from maintai.train import main

@@ -1,4 +1,5 @@
 import pytest
+
 from maintai.client import APIError, MaintaiClient
 
 VALID = {"temperature_c": 60.0, "vibration_mm_s": 2.0, "load_pct": 50.0, "runtime_hours": 5000}

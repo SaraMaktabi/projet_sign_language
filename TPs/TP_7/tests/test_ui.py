@@ -1,7 +1,8 @@
 from pathlib import Path
 
-from maintai.client import MaintaiClient
 from streamlit.testing.v1 import AppTest
+
+from maintai.client import MaintaiClient
 
 APP = str(Path(__file__).resolve().parent.parent / "ui" / "app.py")
 

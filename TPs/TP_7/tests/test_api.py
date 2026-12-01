@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from maintai.api.main import app
 
 HEADERS = {"X-API-Key": "test-key"}

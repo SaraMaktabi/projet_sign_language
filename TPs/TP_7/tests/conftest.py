@@ -1,5 +1,6 @@
 """Fixtures partagées : données et modèle dans un dossier temporaire."""
 import pytest
+
 from maintai.dataset import make_dataset
 
 
@@ -36,6 +37,7 @@ def trained_model(settings_env):
 @pytest.fixture
 def client(trained_model):
     from fastapi.testclient import TestClient
+
     from maintai.api.main import app
 
     with TestClient(app) as c:

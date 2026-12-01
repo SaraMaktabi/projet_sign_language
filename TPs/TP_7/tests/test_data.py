@@ -1,4 +1,5 @@
 import pytest
+
 from maintai.config import FEATURES, TARGET
 from maintai.data import load_data, split
 from maintai.dataset import make_dataset
