@@ -1,6 +1,6 @@
 # Compte rendu · TP7 : intégration continue, surveillance et déploiement
 
-**Groupe :** 5IADA G2 (à confirmer) · **Membres :** Iksi Badreddine (autres membres à compléter) · **Date :** 01/12/2026
+**Groupe :** 5IADA G2 (à confirmer) · **Membres :** Iksi Badreddine (autres membres à compléter) · **Date :** 01/12/2026 18:15
 
 ## 1. Mise en place (dans `TP/TP7`)
 
