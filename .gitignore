@@ -6,6 +6,7 @@ data/*.csv
 models/
 .env
 dist/
+node_modules/
 build/
 *.egg-info/
 TP_5/

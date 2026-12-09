@@ -1,11 +1,13 @@
 import sys, os
 from io import BytesIO
+from pathlib import Path
 
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 import cv2
 import numpy as np
 from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi.staticfiles import StaticFiles
 from src.data_utils import read_photo
 from src.landmark_model import predict_landmark_letter
 from src.predict import predict
@@ -43,3 +45,8 @@ async def predict_with_landmarks(file: UploadFile = File(...)):
     if letter is None:
         raise HTTPException(status_code=422, detail="Aucune main détectée")
     return {"letter": letter, "model": "landmarks_svm"}
+
+
+frontend = Path(__file__).resolve().parents[1] / "app" / "dist"
+if (frontend / "index.html").is_file():
+    app.mount("/", StaticFiles(directory=frontend, html=True), name="frontend")

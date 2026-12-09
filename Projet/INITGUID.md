@@ -33,7 +33,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 cd Projet
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python -m pip install mediapipe python-multipart streamlit
+python -m pip install mediapipe python-multipart
 python -c "import mediapipe as mp; print(mp.__version__)"
 ```
 
@@ -65,26 +65,31 @@ Dans `http://127.0.0.1:8000/docs`, utilise `POST /predict/landmarks` et envoie
 une photo dans le champ `file`. La route renvoie la lettre ou le message
 « Aucune main détectée ». Pour utiliser le CNN, appelle `POST /predict`.
 
-## Lancer l’interface Streamlit
+## Lancer l’interface React
 
-Avec l'API en cours d'exécution, ouvre un second terminal dans `Projet`.
+Avec Node.js 22.12 ou plus récent et Python déjà installé, compile l’interface
+depuis la racine du dépôt, puis démarre FastAPI.
 
 ```powershell
-..\.venv\Scripts\python.exe -m streamlit run app\app.py
+cd Projet\app
+npm.cmd ci
+npm.cmd run build
+cd ..
+..\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8011
 ```
 
-Ouvre `http://localhost:8501` et choisis **Importer une photo** ou **Caméra du PC**.
+Ouvre `http://127.0.0.1:8011` et choisis **Importer** ou **Caméra du PC**.
 Pour la caméra, autorise l’accès dans ton navigateur, puis prends ta photo.
 En mode **Exercice**, fais la lettre demandée et clique sur **Vérifier mon geste**.
 Une réponse correcte donne un point par lettre proposée. Clique sur **Lettre suivante**
 pour démarrer un nouvel exercice.
 
-Si les ports 8000 et 8501 sont occupés, lance l’API avec
-`--host 127.0.0.1 --port 8011`, puis démarre l’interface dans le second terminal.
+Pour modifier React pendant que FastAPI tourne sur le port 8011, ouvre un second
+terminal dans `Projet/app`.
 
 ```powershell
 $env:SIGN_LETTER_API_URL = "http://127.0.0.1:8011"
-..\.venv\Scripts\python.exe -m streamlit run app\app.py --server.port 8502
+npm.cmd run dev
 ```
 
-Dans ce cas, ouvre `http://127.0.0.1:8502`.
+Le serveur de développement affiche son adresse locale dans le terminal.
