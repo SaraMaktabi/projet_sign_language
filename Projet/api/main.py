@@ -1,9 +1,13 @@
 import sys, os
+from io import BytesIO
+
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 import cv2
 import numpy as np
 from fastapi import FastAPI, File, UploadFile, HTTPException
+from src.data_utils import read_photo
+from src.landmark_model import predict_landmark_letter
 from src.predict import predict
 
 app = FastAPI(title="Sign Letter API")
@@ -22,3 +26,20 @@ async def predict_letter(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail="Image illisible")
     letter, conf, reliable = predict(img)
     return {"letter": letter, "confidence": round(conf, 4), "reliable": reliable}
+
+
+@app.post("/predict/landmarks")
+async def predict_with_landmarks(file: UploadFile = File(...)):
+    data = await file.read()
+    try:
+        img = read_photo(BytesIO(data))
+    except OSError as error:
+        raise HTTPException(status_code=400, detail="Image illisible") from error
+
+    try:
+        letter = predict_landmark_letter(img)
+    except FileNotFoundError as error:
+        raise HTTPException(status_code=503, detail="Modèle SVM indisponible") from error
+    if letter is None:
+        raise HTTPException(status_code=422, detail="Aucune main détectée")
+    return {"letter": letter, "model": "landmarks_svm"}

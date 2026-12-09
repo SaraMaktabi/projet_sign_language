@@ -19,11 +19,17 @@ _clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(4, 4))
 
 def crop_hand(img_bgr, margin=0.25):
     """Recadre autour de la main. Retourne None si aucune main détectée."""
+    crop, _ = crop_hand_with_landmarks(img_bgr, margin)
+    return crop
+
+
+def crop_hand_with_landmarks(img_bgr, margin=0.25):
+    """Retourne le recadrage et les points exprimés dans ses coordonnées."""
     rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
     mp_img = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb))
     res = _landmarker.detect(mp_img)
     if not res.hand_landmarks:
-        return None
+        return None, None
     h, w = img_bgr.shape[:2]
     pts = np.array([[l.x * w, l.y * h] for l in res.hand_landmarks[0]])
     x0, y0 = pts.min(0)
@@ -32,7 +38,7 @@ def crop_hand(img_bgr, margin=0.25):
     s = max(x1 - x0, y1 - y0) * (1 + 2 * margin)
     x0, x1 = int(max(cx - s / 2, 0)), int(min(cx + s / 2, w))
     y0, y1 = int(max(cy - s / 2, 0)), int(min(cy + s / 2, h))
-    return img_bgr[y0:y1, x0:x1]
+    return img_bgr[y0:y1, x0:x1], pts - (x0, y0)
 
 
 def preprocess_image(img_bgr):
@@ -40,6 +46,11 @@ def preprocess_image(img_bgr):
     crop = crop_hand(img_bgr)
     if crop is None or crop.size == 0:
         crop = img_bgr  # repli : image entière
+    return format_cnn_input(crop)
+
+
+def format_cnn_input(crop):
+    """Prépare un recadrage sans relancer la détection de main."""
     gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
     h, w = gray.shape
     s = min(h, w)
