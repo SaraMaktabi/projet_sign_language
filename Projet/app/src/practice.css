@@ -1,0 +1,47 @@
+.practice-page {
+  padding: clamp(1rem, 3.5vw, 3rem);
+  border-top: 1px solid var(--border);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 30px, #2947390b 30px 31px),
+    linear-gradient(150deg, #fff7eb, var(--tint) 52%, #f6effb);
+}
+.practice-intro {
+  margin-bottom: 1rem;
+  padding: clamp(1.35rem, 4vw, 2.75rem);
+  background: linear-gradient(115deg, var(--lavender), var(--mint));
+  border: 1px solid var(--border);
+  border-radius: 23px;
+}
+.practice-intro h2 {
+  max-width: 21ch;
+  font: 600 clamp(2.3rem, 5vw, 4rem)/1.03 Georgia, serif;
+  letter-spacing: -.055em;
+}
+.practice-page .workspace { padding-bottom: clamp(2rem, 6vw, 4.5rem); }
+.practice-notes-link { display: inline-block; margin-top: .7rem; color: var(--green); font-size: .85rem; text-underline-offset: .2rem; }
+.practice-result-tip { margin-top: .55rem; font-weight: 600; }
+.practice-notes { padding-bottom: clamp(2rem, 6vw, 4rem); }
+.practice-notes > h2, .practice-review h2 { font: 600 clamp(1.8rem, 4vw, 3rem)/1.05 Georgia, serif; letter-spacing: -.045em; }
+.practice-tip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: 1.15rem; }
+.practice-tip-grid article { padding: clamp(.95rem, 2.4vw, 1.5rem); border-radius: 16px; border: 1px solid var(--border); background: var(--mint); }
+.practice-tip-grid article:nth-child(2) { background: var(--peach); }
+.practice-tip-grid article:nth-child(3) { background: var(--lavender); }
+.practice-tip-grid h3 { margin: 0 0 .5rem; }
+.practice-tip-grid p, .practice-review p { color: var(--muted); line-height: 1.5; }
+.practice-review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 5vw, 3rem);
+  padding: clamp(1rem, 3vw, 2.2rem);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.practice-review p { margin-top: .65rem; }
+.practice-review-actions { display: flex; gap: .85rem; align-items: center; flex-wrap: wrap; }
+@media (max-width: 670px) {
+  .practice-tip-grid { grid-template-columns: 1fr; }
+}

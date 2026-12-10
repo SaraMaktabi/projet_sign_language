@@ -1,0 +1,61 @@
+.camera-stage {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 80% 10%, var(--lavender), transparent 55%), var(--mint);
+}
+.camera-stage.is-live { background: #15231c; color: white; }
+.camera-live {
+  position: absolute;
+  top: .65rem;
+  left: .65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .42rem .62rem;
+  border-radius: 8px;
+  background: #101b15dc;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.camera-live span { width: .48rem; height: .48rem; border-radius: 50%; background: var(--accent); }
+.camera-frame {
+  position: absolute;
+  inset: 15% 16% 16%;
+  border: 1px dashed #e2ffeb9c;
+  border-radius: 18px;
+  pointer-events: none;
+}
+.camera-template {
+  position: absolute;
+  inset: 17% 17% 18%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: .48;
+}
+.camera-template .guide-handshape {
+  width: min(63%, 192px);
+  mix-blend-mode: normal;
+  filter: grayscale(1) brightness(.62) contrast(7) invert(1);
+}
+.camera-prompt {
+  position: absolute;
+  bottom: .6rem;
+  max-width: calc(100% - 1.2rem);
+  padding: .38rem .62rem;
+  border-radius: 8px;
+  text-align: center;
+  background: #101b15dc;
+  font-size: .8rem;
+}
+.camera-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .65rem;
+  margin-top: .8rem;
+}
+.camera-controls [aria-pressed="true"] { border-color: #8abca0; background: var(--mint); }
+.camera-shutter { display: inline-flex; align-items: center; gap: .6rem; margin-left: auto; }
+.camera-shutter span { width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 50%; box-shadow: inset 0 0 0 3px #ffffff5c; }

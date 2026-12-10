@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Home from "./Home.jsx";
+import LetterGuide, { handshapeTip } from "./LetterGuide.jsx";
+import PracticeNotes from "./PracticeNotes.jsx";
 import PhotoInput from "./PhotoInput.jsx";
 import Progress from "./Progress.jsx";
 
@@ -10,15 +12,16 @@ function chooseLetter(previous) {
   return available[Math.floor(Math.random() * available.length)];
 }
 
-function currentMode() {
-  if (window.location.hash === "#reconnaissance") return "recognition";
-  if (window.location.hash === "#exercice") return "exercise";
-  if (window.location.hash === "#progression") return "progress";
+function currentMode(hash) {
+  if (hash === "#reconnaissance") return "recognition";
+  if (hash === "#exercice" || hash === "#alphabet") return "learning";
+  if (hash === "#progression") return "progress";
   return "home";
 }
 
 export default function App() {
-  const [mode, setMode] = useState(currentMode);
+  const [hash, setHash] = useState(() => window.location.hash);
+  const mode = currentMode(hash);
   const [exercise, setExercise] = useState(() => ({
     letter: chooseLetter(""), round: 1, score: 0, solved: false, completed: [],
   }));
@@ -26,21 +29,30 @@ export default function App() {
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState(null);
   const currentRequest = useRef(null);
-  const isExercise = mode === "exercise";
+  const isExercise = mode === "learning";
 
   useEffect(() => () => currentRequest.current?.abort(), []);
 
   useEffect(() => {
     function followHash() {
-      const nextMode = currentMode();
-      if (nextMode === mode) return;
-      changePhoto(null);
-      setMode(nextMode);
-      window.scrollTo(0, 0);
+      const nextHash = window.location.hash;
+      if (currentMode(nextHash) !== mode) changePhoto(null);
+      setHash(nextHash);
     }
     window.addEventListener("hashchange", followHash);
     return () => window.removeEventListener("hashchange", followHash);
   }, [mode]);
+
+  useEffect(() => {
+    const anchor = hash === "#exercice" || hash === "#alphabet" || hash === "#parcours"
+      ? document.getElementById(hash.slice(1))
+      : null;
+    if (anchor) {
+      anchor.scrollIntoView();
+      if (hash === "#exercice") document.getElementById("practice-title")?.focus({ preventScroll: true });
+    }
+    else window.scrollTo(0, 0);
+  }, [hash]);
 
   function changePhoto(nextPhoto) {
     currentRequest.current?.abort();
@@ -105,7 +117,11 @@ export default function App() {
         }));
         setResult({ kind: "success", message: "Nice work! You earned 1 point." });
       } else {
-        setResult({ kind: "warning", message: `The model recognized ${letter}. Try signing ${exercise.letter} again.` });
+        setResult({
+          kind: "warning",
+          message: `The model recognized ${letter}. Try signing ${exercise.letter} again.`,
+          tip: handshapeTip(exercise.letter),
+        });
       }
     } catch {
       if (currentRequest.current === controller) {
@@ -133,7 +149,7 @@ export default function App() {
           <nav className="site-nav" aria-label="Main navigation">
             <a href="#" aria-current={mode === "home" ? "page" : undefined}>Home</a>
             <a href="#progression" aria-current={mode === "progress" ? "page" : undefined}>Progress</a>
-            <a href="#exercice" aria-current={isExercise ? "page" : undefined}>Practice</a>
+            <a href="#alphabet" aria-current={isExercise ? "page" : undefined}>Learn &amp; Practice</a>
             <a href="#reconnaissance" aria-current={mode === "recognition" ? "page" : undefined}>Recognition</a>
           </nav>
         </div>
@@ -141,16 +157,22 @@ export default function App() {
 
       {mode === "home" ? <Home /> : mode === "progress" ? (
         <Progress letters={LETTERS} exercise={exercise} onChooseLetter={startExercise} />
-      ) : <main className="shell">
-        <div className="intro">
-          <h1>{isExercise ? "Practice your signs" : "Recognize a letter"}</h1>
+      ) : <main className={isExercise ? "learning-page" : "shell"}>
+        {isExercise && (
+          <LetterGuide letters={LETTERS} practiceLetter={exercise.letter} onChooseLetter={startExercise} />
+        )}
+        <section id={isExercise ? "exercice" : undefined} className={isExercise ? "practice-page" : undefined}
+          aria-labelledby={isExercise ? "practice-title" : "recognition-title"}>
+        <div className={isExercise ? "intro practice-intro" : "intro"}>
+          {isExercise ? <h2 id="practice-title" tabIndex={-1}>From handshape to hands-on.</h2> : <h1 id="recognition-title">Recognize a letter</h1>}
           <p>{isExercise
             ? "Make the target sign and check it with a photo."
             : "Take or upload a photo to recognize one of the 24 static ASL letters."}</p>
         </div>
 
-        <div className="workspace">
-          <PhotoInput key={isExercise ? `exercise-${exercise.round}` : "recognition"} photo={photo} onPhoto={changePhoto} />
+        <div id={isExercise ? "practice-studio" : undefined} className="workspace">
+          <PhotoInput key={isExercise ? `exercise-${exercise.round}` : "recognition"} photo={photo}
+            onPhoto={changePhoto} targetLetter={isExercise ? exercise.letter : null} />
           <section className="panel result-panel" aria-labelledby="result-title">
             <div className="panel-heading" aria-live="polite">
               {isExercise ? (
@@ -160,6 +182,7 @@ export default function App() {
                     <span className="letter-tile" aria-label={`Letter ${exercise.letter}`}>{exercise.letter}</span>
                     <div><span className="score-label">Session score</span><strong className="score">{exercise.score}</strong></div>
                   </div>
+                  <a className="practice-notes-link" href="#alphabet">Browse all handshapes ↗</a>
                 </>
               ) : <h2 id="result-title">Result</h2>}
             </div>
@@ -173,7 +196,10 @@ export default function App() {
                     <span>{result.message}</span>
                     <strong>{result.letter}</strong>
                   </div>
-                ) : <p className={`notice ${result.kind}`}>{result.message}</p>
+                ) : <div className={`notice ${result.kind}`}>
+                  <p>{result.message}</p>
+                  {result.tip && <p className="practice-result-tip">{result.tip}</p>}
+                </div>
               ) : (
                 <p className="muted">{photo ? "Your photo is ready." : "Add a photo of your hand to get started."}</p>
               )}
@@ -196,6 +222,8 @@ export default function App() {
             </div>
           </section>
         </div>
+        {isExercise && <PracticeNotes letter={exercise.letter} score={exercise.score} />}
+        </section>
       </main>}
     </>
   );

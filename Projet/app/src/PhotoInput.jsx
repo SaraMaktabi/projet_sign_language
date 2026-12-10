@@ -1,14 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Handshape } from "./LetterGuide.jsx";
+import "./camera.css";
 
 function stopTracks(stream) {
   stream?.getTracks().forEach((track) => track.stop());
 }
 
-export default function PhotoInput({ photo, onPhoto }) {
+export default function PhotoInput({ photo, onPhoto, targetLetter }) {
   const [source, setSource] = useState("upload");
   const [preview, setPreview] = useState("");
   const [error, setError] = useState("");
   const [camera, setCamera] = useState("idle");
+  const [cameraReady, setCameraReady] = useState(false);
+  const [showGuide, setShowGuide] = useState(true);
   const [dragging, setDragging] = useState(false);
   const stream = useRef(null);
   const cameraRequest = useRef(0);
@@ -41,6 +45,7 @@ export default function PhotoInput({ photo, onPhoto }) {
     cameraRequest.current += 1;
     stopTracks(stream.current);
     stream.current = null;
+    setCameraReady(false);
     setCamera("idle");
   }
 
@@ -131,9 +136,22 @@ export default function PhotoInput({ photo, onPhoto }) {
       </div>
 
       {fromCamera ? (
-        <div className="photo-stage">
+        <div className={`photo-stage camera-stage${camera === "preview" ? " is-live" : ""}`}>
           {camera === "preview" ? (
-            <video ref={video} aria-label="Camera preview" autoPlay playsInline muted />
+            <>
+              <video ref={video} aria-label="Camera preview" autoPlay playsInline muted
+                onCanPlay={() => setCameraReady(true)} />
+              <span className="camera-live"><span aria-hidden="true" />{cameraReady ? "Live preview" : "Starting camera…"}</span>
+              <div className="camera-frame" aria-hidden="true" />
+              {targetLetter && showGuide && (
+                <div className="camera-template" aria-hidden="true">
+                  <Handshape letter={targetLetter} />
+                </div>
+              )}
+              <p className="camera-prompt">
+                {targetLetter && showGuide ? `Match your hand to the ${targetLetter} guide` : "Keep your whole hand inside the frame"}
+              </p>
+            </>
           ) : preview ? (
             <img src={preview} alt="Photo taken with the webcam" />
           ) : (
@@ -200,9 +218,17 @@ export default function PhotoInput({ photo, onPhoto }) {
 
       {error && <p className="notice error" role="alert">{error}</p>}
       {fromCamera && camera === "preview" && (
-        <button className="button button-secondary photo-action" type="button" onClick={takePhoto}>
-          Take photo
-        </button>
+        <div className="camera-controls">
+          {targetLetter && (
+            <button className="button button-secondary" type="button" aria-pressed={showGuide}
+              onClick={() => setShowGuide((visible) => !visible)}>
+              Hand guide
+            </button>
+          )}
+          <button className="button button-primary camera-shutter" type="button" onClick={takePhoto} disabled={!cameraReady}>
+            <span aria-hidden="true" /> Take photo
+          </button>
+        </div>
       )}
       {photo && (fromCamera ? (
         <button className="button button-secondary photo-action" type="button" onClick={startCamera}>
