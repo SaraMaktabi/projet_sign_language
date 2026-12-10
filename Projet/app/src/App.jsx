@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
+import Home from "./Home.jsx";
 import PhotoInput from "./PhotoInput.jsx";
+import Progress from "./Progress.jsx";
 
 const LETTERS = "ABCDEFGHIKLMNOPQRSTUVWXY";
 
@@ -8,10 +10,17 @@ function chooseLetter(previous) {
   return available[Math.floor(Math.random() * available.length)];
 }
 
+function currentMode() {
+  if (window.location.hash === "#reconnaissance") return "recognition";
+  if (window.location.hash === "#exercice") return "exercise";
+  if (window.location.hash === "#progression") return "progress";
+  return "home";
+}
+
 export default function App() {
-  const [mode, setMode] = useState("recognition");
+  const [mode, setMode] = useState(currentMode);
   const [exercise, setExercise] = useState(() => ({
-    letter: chooseLetter(""), round: 1, score: 0, solved: false,
+    letter: chooseLetter(""), round: 1, score: 0, solved: false, completed: [],
   }));
   const [photo, setPhoto] = useState(null);
   const [pending, setPending] = useState(false);
@@ -21,6 +30,18 @@ export default function App() {
 
   useEffect(() => () => currentRequest.current?.abort(), []);
 
+  useEffect(() => {
+    function followHash() {
+      const nextMode = currentMode();
+      if (nextMode === mode) return;
+      changePhoto(null);
+      setMode(nextMode);
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", followHash);
+    return () => window.removeEventListener("hashchange", followHash);
+  }, [mode]);
+
   function changePhoto(nextPhoto) {
     currentRequest.current?.abort();
     currentRequest.current = null;
@@ -29,17 +50,11 @@ export default function App() {
     setResult(null);
   }
 
-  function changeMode(nextMode) {
-    if (nextMode === mode) return;
-    changePhoto(null);
-    setMode(nextMode);
-  }
-
-  function nextLetter() {
+  function startExercise(letter) {
     changePhoto(null);
     setExercise((current) => ({
       ...current,
-      letter: chooseLetter(current.letter),
+      letter: letter ?? chooseLetter(current.letter),
       round: current.round + 1,
       solved: false,
     }));
@@ -66,30 +81,39 @@ export default function App() {
       if (!response.ok) {
         setResult({
           kind: "warning",
-          message: typeof body.detail === "string" ? body.detail : "Impossible d’analyser cette photo.",
+          message: {
+            400: "Couldn’t read that image. Try a JPEG or PNG.",
+            422: "No hand detected. Keep your whole hand in frame and try again.",
+            503: "The recognition model is unavailable.",
+          }[response.status] ?? "Couldn’t analyze that photo. Try again.",
         });
         return;
       }
 
       const letter = body.letter;
       if (typeof letter !== "string" || letter.length !== 1 || !LETTERS.includes(letter)) {
-        throw new Error("Réponse invalide");
+        throw new Error("Invalid response");
       }
       if (!isExercise) {
-        setResult({ kind: "success", letter, message: "Lettre proposée" });
+        setResult({ kind: "success", letter, message: "Predicted letter" });
       } else if (letter === exercise.letter) {
-        setExercise((current) => ({ ...current, solved: true, score: current.score + 1 }));
-        setResult({ kind: "success", message: "Bravo, tu gagnes 1 point !" });
+        setExercise((current) => ({
+          ...current,
+          solved: true,
+          score: current.score + 1,
+          completed: current.completed.includes(letter) ? current.completed : [...current.completed, letter],
+        }));
+        setResult({ kind: "success", message: "Nice work! You earned 1 point." });
       } else {
-        setResult({ kind: "warning", message: `Le modèle a proposé ${letter}. Réessaie la lettre ${exercise.letter}.` });
+        setResult({ kind: "warning", message: `The model recognized ${letter}. Try signing ${exercise.letter} again.` });
       }
     } catch {
       if (currentRequest.current === controller) {
         setResult({
           kind: "error",
           message: controller.signal.aborted
-            ? "L’analyse prend trop de temps. Réessaie."
-            : "L’API de reconnaissance ne répond pas. Vérifie qu’elle est lancée.",
+            ? "The request timed out. Try again."
+            : "Can’t reach the recognition service. Make sure FastAPI is running.",
         });
       }
     } finally {
@@ -105,24 +129,24 @@ export default function App() {
     <>
       <header className="site-header">
         <div className="shell header-content">
-          <div className="wordmark"><span className="brand-mark" aria-hidden="true">S</span>Sign Letter</div>
-          <div className="segments mode-switch" role="group" aria-label="Mode de l’application">
-            <button type="button" aria-pressed={!isExercise} onClick={() => changeMode("recognition")}>
-              Reconnaissance
-            </button>
-            <button type="button" aria-pressed={isExercise} onClick={() => changeMode("exercise")}>
-              Exercice
-            </button>
-          </div>
+          <a className="wordmark" href="#"><span className="brand-mark" aria-hidden="true">S</span>Sign Letter</a>
+          <nav className="site-nav" aria-label="Main navigation">
+            <a href="#" aria-current={mode === "home" ? "page" : undefined}>Home</a>
+            <a href="#progression" aria-current={mode === "progress" ? "page" : undefined}>Progress</a>
+            <a href="#exercice" aria-current={isExercise ? "page" : undefined}>Practice</a>
+            <a href="#reconnaissance" aria-current={mode === "recognition" ? "page" : undefined}>Recognition</a>
+          </nav>
         </div>
       </header>
 
-      <main className="shell">
+      {mode === "home" ? <Home /> : mode === "progress" ? (
+        <Progress letters={LETTERS} exercise={exercise} onChooseLetter={startExercise} />
+      ) : <main className="shell">
         <div className="intro">
-          <h1>{isExercise ? "Entraîne-toi à signer" : "Reconnais une lettre"}</h1>
+          <h1>{isExercise ? "Practice your signs" : "Recognize a letter"}</h1>
           <p>{isExercise
-            ? "Fais le geste demandé et vérifie ta réponse avec une photo."
-            : "Prends ou importe une photo pour reconnaître l’une des 24 lettres statiques de l’ASL."}</p>
+            ? "Make the target sign and check it with a photo."
+            : "Take or upload a photo to recognize one of the 24 static ASL letters."}</p>
         </div>
 
         <div className="workspace">
@@ -131,18 +155,18 @@ export default function App() {
             <div className="panel-heading" aria-live="polite">
               {isExercise ? (
                 <>
-                  <h2 id="result-title">Lettre à signer</h2>
+                  <h2 id="result-title">Letter to sign</h2>
                   <div className="exercise-summary">
-                    <span className="letter-tile" aria-label={`Lettre ${exercise.letter}`}>{exercise.letter}</span>
-                    <div><span className="score-label">Score de session</span><strong className="score">{exercise.score}</strong></div>
+                    <span className="letter-tile" aria-label={`Letter ${exercise.letter}`}>{exercise.letter}</span>
+                    <div><span className="score-label">Session score</span><strong className="score">{exercise.score}</strong></div>
                   </div>
                 </>
-              ) : <h2 id="result-title">Résultat</h2>}
+              ) : <h2 id="result-title">Result</h2>}
             </div>
 
             <div className="result-body" aria-live="polite" aria-busy={pending}>
               {pending ? (
-                <p className="muted">Analyse de la photo…</p>
+                <p className="muted">Analyzing your photo…</p>
               ) : result ? (
                 result.letter ? (
                   <div className="prediction">
@@ -151,7 +175,7 @@ export default function App() {
                   </div>
                 ) : <p className={`notice ${result.kind}`}>{result.message}</p>
               ) : (
-                <p className="muted">{photo ? "La photo est prête." : "Ajoute une photo de ta main pour commencer."}</p>
+                <p className="muted">{photo ? "Your photo is ready." : "Add a photo of your hand to get started."}</p>
               )}
             </div>
 
@@ -162,17 +186,17 @@ export default function App() {
                 onClick={predict}
                 disabled={!photo || pending || (isExercise && exercise.solved)}
               >
-                {isExercise ? "Vérifier mon geste" : "Reconnaître la lettre"}
+                {isExercise ? "Check my sign" : "Recognize letter"}
               </button>
               {isExercise && (
-                <button className="button button-secondary" type="button" onClick={nextLetter}>
-                  Lettre suivante <span aria-hidden="true">→</span>
+                <button className="button button-secondary" type="button" onClick={() => startExercise()}>
+                  Next letter <span aria-hidden="true">→</span>
                 </button>
               )}
             </div>
           </section>
         </div>
-      </main>
+      </main>}
     </>
   );
 }

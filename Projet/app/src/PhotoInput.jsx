@@ -56,7 +56,7 @@ export default function PhotoInput({ photo, onPhoto }) {
     if (!file) return;
     if (!/\.(jpe?g|png)$/i.test(file.name) || file.size === 0) {
       onPhoto(null);
-      setError("Choisis une photo JPEG ou PNG valide.");
+      setError("Choose a valid JPEG or PNG photo.");
       return;
     }
     setError("");
@@ -66,7 +66,7 @@ export default function PhotoInput({ photo, onPhoto }) {
   async function startCamera() {
     setError("");
     if (!navigator.mediaDevices?.getUserMedia) {
-      setError("La caméra est accessible depuis localhost ou une adresse HTTPS.");
+      setError("The camera is available on localhost or over HTTPS.");
       return;
     }
     onPhoto(null);
@@ -87,9 +87,9 @@ export default function PhotoInput({ photo, onPhoto }) {
       if (requestId !== cameraRequest.current) return;
       setCamera("idle");
       if (cause.name === "NotAllowedError") {
-        setError("Autorise la caméra dans les paramètres de ce site, puis réessaie.");
+        setError("Allow camera access in your site settings, then try again.");
       } else {
-        setError("Caméra indisponible. Vérifie qu’elle est branchée et libre.");
+        setError("Camera unavailable. Check that it’s connected and available.");
       }
     }
   }
@@ -105,7 +105,7 @@ export default function PhotoInput({ photo, onPhoto }) {
     canvas.toBlob((blob) => {
       if (requestId !== cameraRequest.current) return;
       if (!blob) {
-        setError("La photo n’a pas pu être prise. Réessaie.");
+        setError("Couldn’t capture the photo. Try again.");
         return;
       }
       stopCamera();
@@ -118,24 +118,24 @@ export default function PhotoInput({ photo, onPhoto }) {
   return (
     <section className="panel photo-panel" aria-labelledby="photo-title">
       <div className="panel-heading">
-        <h2 id="photo-title">Photo de la main</h2>
-        <p>Une seule main, les doigts bien visibles.</p>
+        <h2 id="photo-title">Hand photo</h2>
+        <p>Show one hand with all fingers visible.</p>
       </div>
-      <div className="segments source-switch" role="group" aria-label="Source de la photo">
+      <div className="segments source-switch" role="group" aria-label="Photo source">
         <button type="button" aria-pressed={!fromCamera} onClick={() => changeSource("upload")}>
-          Importer
+          Upload
         </button>
         <button type="button" aria-pressed={fromCamera} onClick={() => changeSource("camera")}>
-          Caméra du PC
+          Webcam
         </button>
       </div>
 
       {fromCamera ? (
         <div className="photo-stage">
           {camera === "preview" ? (
-            <video ref={video} aria-label="Aperçu de la caméra" autoPlay playsInline muted />
+            <video ref={video} aria-label="Camera preview" autoPlay playsInline muted />
           ) : preview ? (
-            <img src={preview} alt="Photo prise avec la caméra" />
+            <img src={preview} alt="Photo taken with the webcam" />
           ) : (
             <div className="stage-prompt">
               <span className="lens-icon" aria-hidden="true" />
@@ -145,7 +145,7 @@ export default function PhotoInput({ photo, onPhoto }) {
                 onClick={startCamera}
                 disabled={camera === "starting"}
               >
-                {camera === "starting" ? "Ouverture de la caméra…" : "Activer la caméra"}
+                {camera === "starting" ? "Starting camera…" : "Enable camera"}
               </button>
             </div>
           )}
@@ -156,7 +156,7 @@ export default function PhotoInput({ photo, onPhoto }) {
             ref={fileInput}
             type="file"
             accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-            aria-label="Choisir une photo de la main"
+            aria-label="Choose a photo of your hand"
             hidden
             onChange={(event) => {
               selectFile(event.target.files[0]);
@@ -179,19 +179,19 @@ export default function PhotoInput({ photo, onPhoto }) {
             {preview ? (
               <img
                 src={preview}
-                alt="Aperçu de la photo importée"
+                alt="Uploaded photo preview"
                 onError={() => {
                   onPhoto(null);
-                  setError("Image illisible. Choisis une autre photo.");
+                  setError("Couldn’t read that image. Choose another photo.");
                 }}
               />
             ) : (
               <div className="stage-prompt">
                 <span className="upload-icon" aria-hidden="true">↑</span>
                 <button className="button button-secondary" type="button" onClick={() => fileInput.current.click()}>
-                  Choisir une photo
+                  Choose a photo
                 </button>
-                <p>ou dépose une image JPEG ou PNG ici</p>
+                <p>or drop a JPEG or PNG here</p>
               </div>
             )}
           </div>
@@ -201,16 +201,16 @@ export default function PhotoInput({ photo, onPhoto }) {
       {error && <p className="notice error" role="alert">{error}</p>}
       {fromCamera && camera === "preview" && (
         <button className="button button-secondary photo-action" type="button" onClick={takePhoto}>
-          Prendre une photo
+          Take photo
         </button>
       )}
       {photo && (fromCamera ? (
         <button className="button button-secondary photo-action" type="button" onClick={startCamera}>
-          Reprendre la photo
+          Retake photo
         </button>
       ) : (
         <button className="button button-secondary photo-action" type="button" onClick={() => fileInput.current.click()}>
-          Changer de photo
+          Change photo
         </button>
       ))}
     </section>
