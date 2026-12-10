@@ -7,7 +7,7 @@ import "./landing.css";
 const steps = [
   { title: "Pick a letter", description: "Pick a letter from the alphabet and see which ones you’ve already signed.", href: "#progression", action: "View my progress", mark: "Aa" },
   { title: "Make the sign", description: "Match the target letter to earn a point.", href: "#exercice", action: "Start practicing", mark: "+1" },
-  { title: "Check your sign", description: "Take or upload a photo and see which letter the model recognizes.", href: "#reconnaissance", action: "Recognize a sign", mark: "↗" },
+  { title: "Spell a message", description: "Put your signs together to spell a word or a sentence.", href: "#spell", action: "Open Spell", mark: "↗" },
 ];
 
 const assistantTopics = [
@@ -85,7 +85,7 @@ export default function Home() {
               <div className="notebook-labels">
                 <a href="#progression">Pick a letter <span aria-hidden="true">↗</span></a>
                 <a href="#exercice">Try the sign <span aria-hidden="true">↗</span></a>
-                <a href="#reconnaissance">Check your photo <span aria-hidden="true">↗</span></a>
+                <a href="#spell">Spell a word <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <figure className="notebook-photo notebook-photo-right">

@@ -169,16 +169,6 @@ h1, h2, p { margin: 0; }
   margin-block: .9rem;
 }
 .muted { color: var(--muted); line-height: 1.55; }
-.prediction {
-  display: grid;
-  justify-items: center;
-  gap: .4rem;
-  padding: 1.15rem;
-  border-radius: 16px;
-  background: var(--mint);
-  color: #164931;
-}
-.prediction strong { font-size: clamp(3.3rem, 8vw, 5.5rem); line-height: .98; }
 .exercise-summary { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; }
 .letter-tile {
   display: grid;

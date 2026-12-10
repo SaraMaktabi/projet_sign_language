@@ -6,8 +6,8 @@ function stopTracks(stream) {
   stream?.getTracks().forEach((track) => track.stop());
 }
 
-export default function PhotoInput({ photo, onPhoto, targetLetter }) {
-  const [source, setSource] = useState("upload");
+export default function PhotoInput({ photo, onPhoto, targetLetter, onLiveFrame }) {
+  const [source, setSource] = useState(onLiveFrame ? "camera" : "upload");
   const [preview, setPreview] = useState("");
   const [error, setError] = useState("");
   const [camera, setCamera] = useState("idle");
@@ -40,6 +40,32 @@ export default function PhotoInput({ photo, onPhoto, targetLetter }) {
       video.current.srcObject = stream.current;
     }
   }, [camera]);
+
+  useEffect(() => {
+    if (!onLiveFrame || camera !== "preview" || !cameraReady) return;
+    const controller = new AbortController();
+    const frameCanvas = document.createElement("canvas");
+    let timer;
+
+    async function scan() {
+      const frame = video.current;
+      if (controller.signal.aborted || !frame?.videoWidth) return;
+      const scale = Math.min(1, 960 / Math.max(frame.videoWidth, frame.videoHeight));
+      frameCanvas.width = Math.round(frame.videoWidth * scale);
+      frameCanvas.height = Math.round(frame.videoHeight * scale);
+      frameCanvas.getContext("2d").drawImage(frame, 0, 0, frameCanvas.width, frameCanvas.height);
+      const image = await new Promise((resolve) => frameCanvas.toBlob(resolve, "image/jpeg", .88));
+      if (controller.signal.aborted) return;
+      if (image) await onLiveFrame(image, controller.signal);
+      if (!controller.signal.aborted) timer = window.setTimeout(scan, 550);
+    }
+
+    scan();
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [camera, cameraReady, onLiveFrame]);
 
   function stopCamera() {
     cameraRequest.current += 1;
@@ -126,14 +152,14 @@ export default function PhotoInput({ photo, onPhoto, targetLetter }) {
         <h2 id="photo-title">Hand photo</h2>
         <p>Show one hand with all fingers visible.</p>
       </div>
-      <div className="segments source-switch" role="group" aria-label="Photo source">
+      {!onLiveFrame && <div className="segments source-switch" role="group" aria-label="Photo source">
         <button type="button" aria-pressed={!fromCamera} onClick={() => changeSource("upload")}>
           Upload
         </button>
         <button type="button" aria-pressed={fromCamera} onClick={() => changeSource("camera")}>
           Webcam
         </button>
-      </div>
+      </div>}
 
       {fromCamera ? (
         <div className={`photo-stage camera-stage${camera === "preview" ? " is-live" : ""}`}>
@@ -225,9 +251,13 @@ export default function PhotoInput({ photo, onPhoto, targetLetter }) {
               Hand guide
             </button>
           )}
-          <button className="button button-primary camera-shutter" type="button" onClick={takePhoto} disabled={!cameraReady}>
-            <span aria-hidden="true" /> Take photo
-          </button>
+          {onLiveFrame ? (
+            <button className="button button-secondary camera-shutter" type="button" onClick={stopCamera}>Stop camera</button>
+          ) : (
+            <button className="button button-primary camera-shutter" type="button" onClick={takePhoto} disabled={!cameraReady}>
+              <span aria-hidden="true" /> Take photo
+            </button>
+          )}
         </div>
       )}
       {photo && (fromCamera ? (

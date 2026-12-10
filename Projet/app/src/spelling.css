@@ -1,0 +1,30 @@
+.spell-page {
+  min-height: calc(100svh - var(--header-height));
+  padding: clamp(1rem, 3.5vw, 3rem);
+  background: radial-gradient(ellipse at 85% 5%, var(--lavender), transparent 48%), var(--tint);
+}
+.spell-intro { margin-bottom: 1.2rem; }
+.spell-intro h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); line-height: 1.05; letter-spacing: -.055em; }
+.spell-intro p { margin-block: .55rem .85rem; color: var(--muted); }
+.spell-workspace { padding-bottom: 0; }
+.spell-compose h2 { margin-bottom: .8rem; }
+.spell-compose textarea {
+  display: block;
+  width: 100%;
+  min-height: 145px;
+  resize: vertical;
+  padding: .9rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--mint);
+  font-family: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+}
+.spell-compose textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.spell-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.spell-note, .spell-status { margin-top: .8rem; color: var(--muted); line-height: 1.45; }
+.spell-note { font-size: .88rem; }
+.spell-status { padding: .75rem; border-radius: 9px; background: var(--lavender); }

@@ -78,11 +78,10 @@ cd ..
 ..\.venv\Scripts\python.exe -m uvicorn api.main:app --host 127.0.0.1 --port 8011
 ```
 
-Ouvre `http://127.0.0.1:8011` et choisis **Importer** ou **Caméra du PC**.
-Pour la caméra, autorise l’accès dans ton navigateur, puis prends ta photo.
-En mode **Exercice**, fais la lettre demandée et clique sur **Vérifier mon geste**.
-Une réponse correcte donne un point par lettre proposée. Clique sur **Lettre suivante**
-pour démarrer un nouvel exercice.
+Ouvre `http://127.0.0.1:8011`, puis **Learn & Practice** pour choisir une lettre.
+Utilise **Upload** ou **Webcam**, puis **Check my sign**. Une bonne réponse donne
+un point et **Next letter** lance l’exercice suivant.
+**Spell** permet de composer un message, photo par photo ou avec la webcam en direct.
 
 Pour modifier React pendant que FastAPI tourne sur le port 8011, ouvre un second
 terminal dans `Projet/app`.
