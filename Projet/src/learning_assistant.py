@@ -16,12 +16,21 @@ CHAT_MODEL = os.getenv("SIGN_LETTER_CHAT_MODEL", "qwen2.5:1.5b")
 EMBED_MODEL = os.getenv("SIGN_LETTER_EMBED_MODEL", "qwen3-embedding:0.6b")
 LETTER_PAIR = re.compile(
     r"\b([a-z])\s+(?:and|or|vs\.?|versus|from|looks? like|instead of|"
+    r"(?:gets? )?(?:mistaken for|confused with)|"
     r"but (?:got|recognized)|compared (?:to|with))\s+([a-z])\b",
     re.IGNORECASE,
 )
+WORD_DRILL_REQUEST = re.compile(
+    r"\b(?:fingerspell(?:ing)?|spell(?:ing)?|practice)\s+(?:the word\s+)?['\"]?([a-z]{2,})\b",
+    re.IGNORECASE,
+)
+MOTION_APP_QUESTION = re.compile(
+    r"\b(?:missing|unavailable|unsupported|recogniz\w*|detect\w*|photo|camera|add|type)\b",
+    re.IGNORECASE,
+)
 LETTER_REFERENCE = re.compile(
-    r"\bletters?\s+['\"]?([a-z])\b"
-    r"|\b(?:sign|make|fingerspell|form|show me|practice|recognize[ds]?|recognizing)\s+"
+    r"\bletters?\s+['\"]?([a-z])\b(?=\s*(?:[?.!,:'\"]|$)|\s+(?:in|on|with|is|uses?|looks?|moves?)\b)"
+    r"|\b(?:sign|make|fingerspell|form|trace|show me|practice|recognize[ds]?|recognizing)\s+"
     r"['\"]?([a-z])['\"]?(?=\s*(?:[?.!,]|$)|\s+(?:in ASL|with my hand)\b)"
     r"|\bwhy is\s+([a-z])\s+(?:missing|unavailable|unsupported)\b",
     re.IGNORECASE,
@@ -41,6 +50,9 @@ class LessonSource(BaseModel):
 class Lesson(LessonSource):
     text: str
     keywords: str = ""
+    comparison_letters: tuple[str, str] | None = None
+    word: str | None = None
+    motion_letter: Literal["J", "Z"] | None = None
 
     @property
     def search_text(self):
@@ -103,6 +115,14 @@ class LessonIndex:
             for letter, card in handshapes.items()
         }
         self.topics = {topic["id"]: Lesson(**topic) for topic in topics}
+        self.comparisons = {
+            frozenset(topic.comparison_letters): topic.id
+            for topic in self.topics.values() if topic.comparison_letters
+        }
+        self.word_drills = {topic.word: topic.id for topic in self.topics.values() if topic.word}
+        self.motion_lessons = {
+            topic.motion_letter: topic.id for topic in self.topics.values() if topic.motion_letter
+        }
         self.lessons = [*self.letters.values(), *self.topics.values()]
         self.search_texts = tuple(lesson.search_text for lesson in self.lessons)
         self.vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True)
@@ -113,17 +133,36 @@ class LessonIndex:
         if not EMBED_MODEL:
             return
         try:
-            self.embedding_index = embed(self.search_texts, timeout=60)
+            batch_size = 24
+            batches = [
+                embed(self.search_texts[start:start + batch_size], timeout=60)
+                for start in range(0, len(self.search_texts), batch_size)
+            ]
+            self.embedding_index = np.concatenate(batches)
         except (httpx.HTTPError, TypeError, ValueError, KeyError):
             pass
 
     def search(self, question):
         letters = requested_letters(question)
         if letters:
-            return list(dict.fromkeys(
-                self.letters[letter].id if letter in self.letters else "moving-letters"
-                for letter in letters
-            ))
+            comparison = self.comparisons.get(frozenset(letters))
+            if comparison:
+                return [comparison]
+            ids = []
+            for letter in letters:
+                if letter in self.letters:
+                    ids.append(self.letters[letter].id)
+                elif MOTION_APP_QUESTION.search(question):
+                    ids.append("moving-letters")
+                else:
+                    ids.append(self.motion_lessons.get(letter, "moving-letters"))
+            return list(dict.fromkeys(ids))
+
+        word_match = WORD_DRILL_REQUEST.search(question)
+        if word_match:
+            drill = self.word_drills.get(word_match[1].upper())
+            if drill:
+                return [drill]
 
         lexical = (self.lexical_index @ self.vectorizer.transform([question]).T).toarray()[:, 0]
         scores = lexical.copy()
@@ -217,11 +256,23 @@ def draft_answer(question, lessons):
 def answer_question(question):
     index = lesson_index()
     lessons = [index.get(lesson_id) for lesson_id in index.search(question)]
+    if lessons and lessons[0].comparison_letters:
+        comparison = lessons[0]
+        letters = requested_letters(question) or list(comparison.comparison_letters)
+        return AssistantAnswer(
+            answer=comparison.text,
+            sources=[comparison, *(index.letters[letter] for letter in letters)],
+            practice_letters=letters,
+            mode="guide",
+        )
+
     practice_letters = [lesson.id[-1].upper() for lesson in lessons if lesson.id.startswith("letter-")]
     answer = ""
     if lessons:
-        if practice_letters or any(lesson.id == "moving-letters" for lesson in lessons):
-            # Preserve precise finger positions and movement from the lesson cards.
+        if practice_letters or any(
+            lesson.word or lesson.motion_letter or lesson.id == "moving-letters" for lesson in lessons
+        ):
+            # Preserve handshape details and complete spelling sequences.
             answer = None
         else:
             answer = draft_answer(question, lessons)

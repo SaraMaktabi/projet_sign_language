@@ -4,7 +4,7 @@
     "title": "Photo practice · Hand detection",
     "url": "#exercice",
     "text": "If the app says no hand was detected, keep one whole hand in frame from wrist to fingertips. Face a light source and use an uncluttered background. Hold the sign still, take another photo, and select Check my sign.",
-    "keywords": "cannot see my hand, failed detection, blurry dark photo, lighting, missed fingers, cropped wrist, fingers cropped in the image, cut off fingertips, camera framing"
+    "keywords": "camera misses my hand, camera miss my hand, no hand detected, cannot detect my hand, cannot see my hand, failed detection, blurry dark photo, lighting, missed fingers, cropped wrist, fingers cropped in the image, cut off fingertips, camera framing"
   },
   {
     "id": "practice-feedback",
@@ -47,5 +47,249 @@
     "url": "#alphabet",
     "text": "Fingerspelling uses individual letter handshapes to spell names and words. Sign Letter teaches the 24 static handshapes and helps you assemble letters in Spell. Its camera recognizes individual static letters.",
     "keywords": "full ASL translation, translate phrase, vocabulary signs, ASL grammar, words and letters, fingerspelling versus signing"
+  },
+  {
+    "id": "compare-a-s",
+    "title": "Compare · A and S",
+    "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "comparison_letters": ["A", "S"],
+    "text": "Both letters use a closed fist. For A, rest the thumb alongside the index-finger side of the fist. For S, lay the thumb across the front of the folded fingers. Alternate the two shapes while watching where the thumb lands.",
+    "keywords": "A vs S, fist, thumb on the side versus across the front, thumb placement, compare closed fists"
+  },
+  {
+    "id": "compare-c-o",
+    "title": "Compare · C and O",
+    "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "comparison_letters": ["C", "O"],
+    "text": "C and O both use curved fingers. For C, leave a gap between the fingertips and the thumb. For O, bring the curved fingertips together with the thumb. Keep the curve and practice opening and closing the gap.",
+    "keywords": "C vs O, curved handshape, open gap, thumb and fingertips touch, open versus closed curve"
+  },
+  {
+    "id": "compare-g-q",
+    "title": "Compare · G and Q",
+    "url": "https://www.lifeprint.com/asl101/pages-layout/fingerspelling.htm",
+    "comparison_letters": ["G", "Q"],
+    "text": "G and Q use the same thumb-and-index shape. For G, extend that pair sideways. For Q, turn the same shape so the pair points down. Keep the space between the thumb and index finger while rotating the hand.",
+    "keywords": "G vs Q, same handshape, point sideways or down, thumb and index orientation"
+  },
+  {
+    "id": "compare-h-u",
+    "title": "Compare · H and U",
+    "url": "https://www.lifeprint.com/asl101/pages-layout/fingerspelling.htm",
+    "comparison_letters": ["H", "U"],
+    "text": "H and U extend the index and middle fingers together. In H, the pair points sideways. In U, the pair points up. Keep the two fingers touching as you switch from horizontal to upright.",
+    "keywords": "H vs U, two fingers together, horizontal versus vertical, fingers point sideways or up"
+  },
+  {
+    "id": "compare-k-p",
+    "title": "Compare · K and P",
+    "url": "https://www.lifeprint.com/asl101/pages-layout/fingerspelling.htm",
+    "comparison_letters": ["K", "P"],
+    "text": "To make K, raise the index finger, angle the middle finger out and bring the thumb between them toward the middle finger. To form P, keep that handshape and turn your hand so the middle finger points downward. Check the direction before changing the fingers.",
+    "keywords": "K vs P, rotating the same handshape, middle finger points down, thumb between the two fingers"
+  },
+  {
+    "id": "compare-m-n",
+    "title": "Compare · M and N",
+    "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "comparison_letters": ["M", "N"],
+    "text": "Both letters tuck the thumb under folded fingers. For M, tuck it under the index, middle and ring fingers. For N, tuck it under only the index and middle fingers. Count the fingers covering the thumb before you take a practice photo.",
+    "keywords": "M vs N, three versus two fingers, thumb tucked, count fingers over thumb"
+  },
+  {
+    "id": "compare-r-u",
+    "title": "Compare · R and U",
+    "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "comparison_letters": ["R", "U"],
+    "text": "For R, cross your middle finger over your upright index finger. For U, hold those two fingers upright and touching side by side. Keep the ring and little fingers folded for both shapes. Practice alternating just the crossing.",
+    "keywords": "R vs U, crossed fingers, fingers touching side by side, two upright fingers, uncross"
+  },
+  {
+    "id": "compare-u-v",
+    "title": "Compare · U and V",
+    "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "comparison_letters": ["U", "V"],
+    "text": "Raise the index and middle fingers for both letters. For U, hold them next to each other so they touch. For V, leave a clear gap between them. Practice keeping the rest of the hand steady while you open and close the gap.",
+    "keywords": "U vs V, two upright fingers, spread fingers, gap between raised fingers, fingers together or apart"
+  },
+  {
+    "id": "drill-asl",
+    "title": "Spell · ASL drill",
+    "url": "#spell",
+    "word": "ASL",
+    "text": "Fingerspell ASL by signing A, S, L in that order. Pause at A and S to check how the thumb moves from the side to the front of the fist, then make the open corner of L. Try the sequence once more at a steady pace.",
+    "keywords": "spell ASL acronym, A S L practice, alphabet initials, three-letter drill"
+  },
+  {
+    "id": "drill-book",
+    "title": "Spell · BOOK drill",
+    "url": "#spell",
+    "word": "BOOK",
+    "text": "Fingerspell BOOK by signing B, O, O, K in that order. In Live webcam, lower your hand after the first O. Wait for the app to be ready for the next letter, then sign O again before finishing with K.",
+    "keywords": "spell book, BOOK exercise, B O O K, two Os in book, double O practice"
+  },
+  {
+    "id": "drill-car",
+    "title": "Spell · CAR drill",
+    "url": "#spell",
+    "word": "CAR",
+    "text": "Fingerspell CAR by signing C, A, R in that order. Start with the open curve of C, close the fingers for A, then lift and cross the index and middle fingers for R. Check that the final two raised fingers cross.",
+    "keywords": "spell car, CAR exercise, C A R, practice ending with R"
+  },
+  {
+    "id": "drill-cat",
+    "title": "Spell · CAT drill",
+    "url": "#spell",
+    "word": "CAT",
+    "text": "Fingerspell CAT by signing C, A, T in that order. Practice the last two positions slowly. The thumb rests beside the fist for A, then its tip comes between the index and middle fingers for T.",
+    "keywords": "spell cat, CAT exercise, C A T, thumb transition from A to T"
+  },
+  {
+    "id": "drill-dog",
+    "title": "Spell · DOG drill",
+    "url": "#spell",
+    "word": "DOG",
+    "text": "Fingerspell DOG by signing D, O, G in that order. Let the index finger point up for D, curve it in for O, then extend the index finger and thumb sideways for G.",
+    "keywords": "spell dog, DOG exercise, D O G, up to sideways index finger practice"
+  },
+  {
+    "id": "drill-map",
+    "title": "Spell · MAP drill",
+    "url": "#spell",
+    "word": "MAP",
+    "text": "Fingerspell MAP by signing M, A, P in that order. First check that three fingers cover the thumb in M. Then move the thumb to the side for A and finish with the downward angle of P.",
+    "keywords": "spell map, MAP exercise, M A P, thumb and palm orientation drill"
+  },
+  {
+    "id": "drill-moon",
+    "title": "Spell · MOON drill",
+    "url": "#spell",
+    "word": "MOON",
+    "text": "Fingerspell MOON by signing M, O, O, N in that order. Watch the change from three fingers covering your thumb in M to two in N. In Live webcam, lower your hand between the two copies of O.",
+    "keywords": "spell moon, MOON exercise, M O O N, repeated O, practice M and N in a word"
+  },
+  {
+    "id": "drill-name",
+    "title": "Spell · NAME drill",
+    "url": "#spell",
+    "word": "NAME",
+    "text": "Fingerspell NAME by signing N, A, M, E in that order. Check the thumb position at the start of N and M. Once you can spell NAME smoothly, try fingerspelling your own name one letter at a time.",
+    "keywords": "spell the word NAME, N A M E, name exercise, thumb position drill for N and M"
+  },
+  {
+    "id": "drill-school",
+    "title": "Spell · SCHOOL drill",
+    "url": "#spell",
+    "word": "SCHOOL",
+    "text": "Fingerspell SCHOOL by signing S, C, H, O, O, L in that order. Rehearse S, C, H first, then O, O, L. Put the two halves together when you can remember the sequence. In Live webcam, lower your hand between the two Os.",
+    "keywords": "spell school, SCHOOL exercise, S C H O O L, six-letter drill, longer word practice"
+  },
+  {
+    "id": "drill-sun",
+    "title": "Spell · SUN drill",
+    "url": "#spell",
+    "word": "SUN",
+    "text": "Fingerspell SUN by signing S, U, N in that order. Start with the thumb across the front of S, raise the two fingers together for U, then fold them over the thumb for N.",
+    "keywords": "spell sun, SUN exercise, S U N, short fingerspelling practice"
+  },
+  {
+    "id": "spell-ready-next",
+    "title": "Spell · Ready for the next letter",
+    "url": "#spell",
+    "text": "After Live webcam adds a letter, take your signing hand out of the frame briefly. Wait until Spell shows Ready for the next letter, then raise your hand and make the next sign. This gives the app a clear break between letters.",
+    "keywords": "spell stopped adding letters, webcam only added the first letter, next letter not adding, stuck after one letter, live webcam stuck, ready for the next letter"
+  },
+  {
+    "id": "spell-correct-message",
+    "title": "Spell · Correct the message",
+    "url": "#spell",
+    "text": "Use Undo to remove the last character in Spell. To fix an earlier letter, click inside Your message and edit it directly. Use Clear when you want to start over with an empty message.",
+    "keywords": "added wrong letter in Spell, fix typo, delete letter, undo, remove last character, edit an earlier letter, clear message"
+  },
+  {
+    "id": "spell-photo-workflow",
+    "title": "Spell · Add a letter from a photo",
+    "url": "#spell",
+    "text": "Choose Photo by photo in Spell, then upload or take a picture of one sign. Select Check letter to see the suggested letter. Select Add followed by that letter to put it into Your message, then use a new photo for the next sign.",
+    "keywords": "Spell photo by photo, add from a picture, Check letter, check sees a letter but message empty, manual photo mode"
+  },
+  {
+    "id": "practice-photo-file",
+    "title": "Photo practice · Accepted files",
+    "url": "#exercice",
+    "text": "In Practice, choose Upload and select a JPEG or PNG photo that opens normally on your device. If your original is a HEIC or another format, export it as JPEG or PNG before uploading. Check that the preview displays your full hand.",
+    "keywords": "file rejected, HEIC, unsupported photo file, accepted formats, empty photo file, choose a valid JPEG PNG"
+  },
+  {
+    "id": "practice-motion-blur",
+    "title": "Photo practice · Capture a sharp handshape",
+    "url": "#exercice",
+    "text": "If the fingers look smeared in your preview, stop moving and hold the finished sign while you take the photo. Keep the camera steady and face a light source so the fingers are easy to see. Use Retake photo and check the new preview before submitting.",
+    "keywords": "motion blur, smeared fingers, moving during capture, photo looks blurry, sharpen preview, retake photo"
+  },
+  {
+    "id": "practice-camera-overlay",
+    "title": "Photo practice · Use the hand guide",
+    "url": "#exercice",
+    "text": "In Practice, choose Webcam to see the target handshape over the preview. Compare the direction and finger positions with the guide while keeping your wrist and fingertips in view. Use the Hand guide button to hide or show the silhouette.",
+    "keywords": "turn off hand guide, hide silhouette, enable overlay, compare camera outline, align hand on webcam, guide covers preview"
+  },
+  {
+    "id": "practice-switch-camera-upload",
+    "title": "Photo practice · Switch between Webcam and Upload",
+    "url": "#exercice",
+    "text": "Use the Upload and Webcam buttons at the top of the Practice photo panel to change how you provide a picture. Upload lets you pick a saved picture. Webcam lets you select Take photo after the preview starts. Pick a new picture after changing modes.",
+    "keywords": "switch from webcam to upload, stop using webcam in practice, change photo source, use existing image instead, switching capture modes"
+  },
+  {
+    "id": "practice-score-once",
+    "title": "Photo practice · When a point counts",
+    "url": "#exercice",
+    "text": "Practice awards one point when the result matches the target letter. After the round is solved, select Next letter or choose another letter from Learn or Progress. Session points are counted while the app is open.",
+    "keywords": "why score not increasing, earn another point, button disabled after correct answer, round already solved, check my sign is disabled after success"
+  },
+  {
+    "id": "basics-dominant-hand",
+    "title": "ASL basics · Which hand to use",
+    "url": "https://www.lifeprint.com/asl101/pages-layout/rightorlefthand.htm",
+    "text": "For ASL fingerspelling, use the hand you choose as your dominant signing hand. This can be your left or right hand. Keeping the same hand throughout a word gives your conversation partner one place to watch.",
+    "keywords": "can I sign left handed, dominant hand, southpaw, which hand do I fingerspell with, can I use my left hand for ASL"
+  },
+  {
+    "id": "basics-palm-orientation",
+    "title": "ASL basics · Which way the palm faces",
+    "url": "https://www.lifeprint.com/asl101/pages-layout/handshapes.htm",
+    "text": "For many fingerspelled letters, the palm faces generally toward the person watching. Keep your wrist comfortable and pay attention to the direction shown on the card for each letter. Some letters are angled sideways or downward.",
+    "keywords": "which way should my palm face, palm orientation, which direction to hold my hand, wrist angle, palm facing me"
+  },
+  {
+    "id": "basics-when-to-fingerspell",
+    "title": "ASL basics · When to fingerspell",
+    "url": "https://www.lifeprint.com/asl101/pages-layout/fingerspelling.htm",
+    "text": "Fingerspelling is commonly used for names, places and other words that need to be spelled out. If someone asks for a name, practice conveying the whole name as a sequence of letters. When learning everyday vocabulary, study the signs in context as well.",
+    "keywords": "when should I use fingerspelling, what gets fingerspelled in ASL, spell names and places, names brands titles, why use the alphabet"
+  },
+  {
+    "id": "basics-steady-pace",
+    "title": "ASL basics · Practice a steady rhythm",
+    "url": "https://www.lifeprint.com/asl101/topics/fingerspelling.htm",
+    "text": "Start with a short word and spell it at a pace you can keep steady. If a transition is difficult, repeat that pair of letters slowly, then put it back into the full word. Build speed gradually as the handshapes become familiar.",
+    "keywords": "fingerspelling faster, steady rhythm, control transitions, practice speed, slow beginner pace, fluid between letters"
+  },
+  {
+    "id": "motion-j",
+    "title": "ASL basics · Trace the movement of J",
+    "url": "https://www.lifeprint.com/asl101/pages-layout/rightorlefthand.htm",
+    "motion_letter": "J",
+    "text": "Start J in the I handshape, with the little finger raised. Use that finger to trace a downward stroke and a hook. From your viewpoint, the hook curves left when you sign with your right hand and right when you sign with your left. In Sign Letter you can type J in Spell.",
+    "keywords": "how to sign J, little finger, pinky hook, J stroke, movement direction, left handed J"
+  },
+  {
+    "id": "motion-z",
+    "title": "ASL basics · Trace the movement of Z",
+    "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "motion_letter": "Z",
+    "text": "Extend your index finger and use its tip to trace a Z in the air. Make the top stroke, follow it with the diagonal stroke, then finish with the bottom stroke. Use the alphabet reference to watch the movement. In Sign Letter you can type Z in Spell.",
+    "keywords": "how to sign Z, trace a zigzag, index finger path, movement for Z, top stroke diagonal bottom stroke"
   }
 ]

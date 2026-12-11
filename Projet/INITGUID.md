@@ -102,9 +102,12 @@ Depuis un exercice, **Ask the assistant** prépare une question à partir du ré
 
 Le frontend envoie la question à `POST /ask`. Le corpus est dans `Projet/corpus/`.
 `asl-lessons.json` contient les 24 fiches partagées avec l’écran Learn et
-`assistant-topics.json` contient les sept fiches d’aide. Les instructions sur
-les signes reprennent le texte des fiches. Pour les questions sur l’application,
-Ollama choisit les phrases utiles dans les passages retenus. Le backend vérifie les références
+`assistant-topics.json` contient 39 fiches, dont 8 comparaisons, 10 exercices
+d’épellation, 8 nouvelles fiches de dépannage et 6 fiches sur les bases de l’ASL.
+Essaie « K vs P? » pour une comparaison ou « How do I fingerspell BOOK? »
+pour un exercice. La réponse reprend les instructions et les suites de lettres
+des fiches. Pour les questions sur l’application, Ollama choisit les phrases
+utiles dans les passages retenus. Le backend vérifie les références
 avant d’afficher ces phrases. Si le modèle est indisponible, l’assistant
 présente directement les passages retrouvés.
 La recherche combine les lettres citées, les mots-clés et, une fois l’index
