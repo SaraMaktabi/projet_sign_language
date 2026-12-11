@@ -331,7 +331,8 @@ a:focus-visible { outline: 3px solid #207951; outline-offset: 4px; }
 }
 .notebook-folder h3 { margin: 0 0 .75rem; font: 600 clamp(1.8rem, 4vw, 3.2rem)/1.05 Georgia, serif; letter-spacing: -.045em; }
 .notebook-folder p { max-width: 36ch; line-height: 1.55; }
-.notebook-folder a { display: inline-block; margin-top: 1rem; color: var(--mint-deep); font-weight: 700; text-underline-offset: .26rem; }
+.notebook-folder :is(a, .assistant-inline-link) { display: inline-block; margin-top: 1rem; color: var(--mint-deep); font-weight: 700; text-underline-offset: .26rem; }
+.assistant-folder .assistant-inline-link { color: var(--green); }
 .practice-preview { display: flex; justify-content: center; align-items: center; padding: 1rem .2rem; }
 .practice-preview span {
   display: grid;

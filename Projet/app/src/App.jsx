@@ -24,7 +24,6 @@ function currentMode(hash) {
   if (hash === "#exercice" || hash === "#alphabet" || guideLetterFromHash(hash)) return "learning";
   if (hash === "#progression") return "progress";
   if (hash === "#spell" || hash === "#reconnaissance") return "spell";
-  if (hash === "#assistant" || hash.startsWith("#assistant?")) return "assistant";
   return "home";
 }
 
@@ -37,7 +36,7 @@ export default function App() {
   const [photo, setPhoto] = useState(null);
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState(null);
-  const [assistantExchange, setAssistantExchange] = useState(null);
+  const [assistantPrompt, setAssistantPrompt] = useState(null);
   const currentRequest = useRef(null);
   const guideLetter = guideLetterFromHash(hash);
 
@@ -55,6 +54,13 @@ export default function App() {
 
   useEffect(() => {
     if (hash === "#reconnaissance") window.history.replaceState(window.history.state, "", "#spell");
+    if (hash === "#assistant" || hash.startsWith("#assistant?")) {
+      const question = new URLSearchParams(hash.slice("#assistant?".length)).get("question")?.slice(0, 500);
+      window.history.replaceState(window.history.state, "", "#");
+      setHash("");
+      openAssistant(question);
+      return;
+    }
     const sectionHash = guideLetter ? "#alphabet" : hash;
     const anchor = ["#exercice", "#alphabet", "#parcours"].includes(sectionHash)
       ? document.getElementById(sectionHash.slice(1))
@@ -65,6 +71,10 @@ export default function App() {
     }
     else window.scrollTo(0, 0);
   }, [hash, guideLetter]);
+
+  function openAssistant(question = "") {
+    setAssistantPrompt({ question });
+  }
 
   function changePhoto(nextPhoto) {
     currentRequest.current?.abort();
@@ -163,23 +173,14 @@ export default function App() {
             <a href="#progression" aria-current={mode === "progress" ? "page" : undefined}>Progress</a>
             <a href="#alphabet" aria-current={mode === "learning" ? "page" : undefined}>Learn &amp; Practice</a>
             <a href="#spell" aria-current={mode === "spell" ? "page" : undefined}>Spell</a>
-            <a href="#assistant" aria-current={mode === "assistant" ? "page" : undefined}>Assistant</a>
           </nav>
         </div>
       </header>
 
-      {mode === "home" ? <Home /> : mode === "progress" ? (
+      {mode === "home" ? <Home onAskAssistant={openAssistant} /> : mode === "progress" ? (
         <Progress letters={LETTERS} exercise={exercise} onChooseLetter={startExercise} />
       ) : mode === "spell" ? (
         <SpellMessage letters={LETTERS} />
-      ) : mode === "assistant" ? (
-        <LearningAssistant
-          key={hash}
-          initialQuestion={new URLSearchParams(hash.slice("#assistant?".length)).get("question")?.slice(0, 500)}
-          exchange={assistantExchange}
-          onExchange={setAssistantExchange}
-          onPractice={startExercise}
-        />
       ) : <main className="learning-page">
         <LetterGuide
           letters={LETTERS}
@@ -213,9 +214,10 @@ export default function App() {
                     <p>{result.message}</p>
                     {result.tip && <p className="practice-result-tip">{result.tip}</p>}
                     {result.question && (
-                      <a className="practice-notes-link" href={`#assistant?${new URLSearchParams({ question: result.question })}`}>
+                      <button className="practice-notes-link assistant-inline-link" type="button"
+                        onClick={() => openAssistant(result.question)}>
                         Ask the assistant <span aria-hidden="true">↗</span>
-                      </a>
+                      </button>
                     )}
                   </div>
                 ) : (
@@ -237,6 +239,7 @@ export default function App() {
           <PracticeNotes letter={exercise.letter} score={exercise.score} />
         </section>
       </main>}
+      <LearningAssistant prompt={assistantPrompt} onPractice={startExercise} />
     </>
   );
 }

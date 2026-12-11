@@ -95,8 +95,9 @@ Le serveur de développement affiche son adresse locale dans le terminal.
 
 ## Learning Assistant
 
-Ouvre **Assistant** dans la navigation. Essaie « What is the difference
-between R and U? », puis ouvre les fiches citées ou lance directement un exercice.
+Ouvre la bulle **Learning Assistant** depuis n’importe quelle page. Tu peux la
+déplacer avec la souris ou le doigt. Essaie « What is the difference between
+R and U? », puis ouvre les fiches citées ou lance directement un exercice.
 Depuis un exercice, **Ask the assistant** prépare une question à partir du résultat.
 
 Le frontend envoie la question à `POST /ask`. Le corpus est dans `Projet/corpus/`.

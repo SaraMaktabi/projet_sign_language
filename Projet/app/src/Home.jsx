@@ -10,7 +10,7 @@ const steps = [
   { title: "Spell a message", description: "Put your signs together to spell a word or a sentence.", href: "#spell", action: "Open Spell", mark: "↗" },
 ];
 
-export default function Home() {
+export default function Home({ onAskAssistant }) {
   return (
     <main className="landing">
       <section className="landing-hero" aria-labelledby="landing-title">
@@ -93,7 +93,9 @@ export default function Home() {
               <div>
                 <h3>Learning Assistant</h3>
                 <p>Compare two letters, fix a camera attempt, or ask what to practice when a sign feels tricky.</p>
-                <a href="#assistant">Ask the assistant <span aria-hidden="true">↗</span></a>
+                <button className="assistant-inline-link" type="button" onClick={() => onAskAssistant()}>
+                  Ask the assistant <span aria-hidden="true">↗</span>
+                </button>
               </div>
               <div className="assistant-note">
                 <strong>Try asking</strong>
