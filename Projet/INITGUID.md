@@ -92,3 +92,32 @@ npm.cmd run dev
 ```
 
 Le serveur de développement affiche son adresse locale dans le terminal.
+
+## Learning Assistant
+
+Ouvre **Assistant** dans la navigation. Essaie « What is the difference
+between R and U? », puis ouvre les fiches citées ou lance directement un exercice.
+Depuis un exercice, **Ask the assistant** prépare une question à partir du résultat.
+
+Le frontend envoie la question à `POST /ask`. Le corpus est dans `Projet/corpus/`.
+`asl-lessons.json` contient les 24 fiches partagées avec l’écran Learn et
+`assistant-topics.json` contient les sept fiches d’aide. Les instructions sur
+les signes reprennent le texte des fiches. Pour les questions sur l’application,
+Ollama choisit les phrases utiles dans les passages retenus. Le backend vérifie les références
+avant d’afficher ces phrases. Si le modèle est indisponible, l’assistant
+présente directement les passages retrouvés.
+La recherche combine les lettres citées, les mots-clés et, une fois l’index
+chargé, la similarité entre les embeddings de la question et des fiches.
+
+Ollama tourne sur `http://127.0.0.1:11434`. Les modèles par défaut sont
+`qwen2.5:1.5b` pour la réponse et `qwen3-embedding:0.6b` pour la recherche
+par similarité. Sur une autre machine, installe Ollama, démarre-le et télécharge
+les modèles si nécessaire.
+
+```powershell
+ollama pull qwen2.5:1.5b
+ollama pull qwen3-embedding:0.6b
+```
+
+`SIGN_LETTER_CHAT_MODEL` et `SIGN_LETTER_EMBED_MODEL` permettent de choisir
+des modèles déjà installés avant de démarrer FastAPI.

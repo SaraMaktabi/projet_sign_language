@@ -1,6 +1,8 @@
 import sys, os
+from contextlib import asynccontextmanager
 from io import BytesIO
 from pathlib import Path
+from threading import Thread
 
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -10,14 +12,26 @@ from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.staticfiles import StaticFiles
 from src.data_utils import read_photo
 from src.landmark_model import predict_landmark_letter
+from src.learning_assistant import AssistantAnswer, AssistantQuestion, answer_question, lesson_index
 from src.predict import predict
 
-app = FastAPI(title="Sign Letter API")
+@asynccontextmanager
+async def lifespan(app):
+    Thread(target=lesson_index().warm_embeddings, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Sign Letter API", lifespan=lifespan)
 
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.post("/ask", response_model=AssistantAnswer)
+def ask_assistant(request: AssistantQuestion):
+    return answer_question(request.question)
 
 
 @app.post("/predict")

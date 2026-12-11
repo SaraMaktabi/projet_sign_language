@@ -1,0 +1,127 @@
+.assistant-page {
+  min-height: calc(100svh - 5rem);
+  padding: clamp(2.1rem, 6vw, 6.5rem) clamp(1rem, 5vw, 6rem);
+  background:
+    radial-gradient(ellipse at 3% 0, #f0e7fb 0, transparent 54%),
+    radial-gradient(ellipse at 90% 96%, var(--mint) 0, transparent 50%),
+    #fcfaf4;
+}
+
+.assistant-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 7rem);
+  max-width: 92rem;
+  margin-inline: auto;
+}
+
+.assistant-intro h1 {
+  margin: 0;
+  font: 600 clamp(3.15rem, 6.2vw, 7rem)/.91 Georgia, serif;
+  letter-spacing: -.075em;
+}
+
+.assistant-intro h1 em { display: block; color: var(--green); }
+.assistant-intro > p { margin: 1.5rem 0 2rem; max-width: 36ch; line-height: 1.6; }
+.assistant-suggestions { max-width: 32rem; display: grid; gap: .65rem; }
+.assistant-suggestions h2 { font-size: 1rem; margin: 0 0 .15rem; }
+
+.assistant-suggestions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  width: 100%;
+  padding: .78rem 1rem;
+  border: 1px solid #17261f22;
+  border-radius: 1rem .85rem 1rem .85rem;
+  color: inherit;
+  background: #ecdef8;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.assistant-suggestions button:nth-of-type(2) { background: #f9e3b5; }
+.assistant-suggestions button:nth-of-type(3) { background: var(--mint); }
+.assistant-suggestions button:hover:enabled { border-color: var(--green); }
+.assistant-suggestions button:disabled { opacity: .64; cursor: wait; }
+.assistant-suggestions strong, .assistant-suggestions button > span:first-child > span { display: block; }
+.assistant-suggestions strong { margin-bottom: .18rem; }
+.assistant-suggestions button > span:first-child > span { font-size: .89rem; line-height: 1.4; }
+
+.assistant-sheet {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.2rem, 3.3vw, 3.2rem);
+  border: 1px solid #dbe1d9;
+  border-radius: 1.1rem 2rem 1.5rem 1.1rem;
+  background: repeating-linear-gradient(0deg, #e8ece6 0 1px, #fffefa 1px 30px);
+  box-shadow: .42rem .49rem #cadbcd, 0 1rem 2.5rem #325d4312;
+}
+
+.assistant-sheet::before {
+  position: absolute;
+  inset: -.6rem auto auto 1.5rem;
+  width: 5rem;
+  height: 1.2rem;
+  transform: rotate(-4deg);
+  background: #f0cdddcc;
+  content: "";
+  pointer-events: none;
+}
+
+.assistant-sheet form { display: grid; justify-items: start; gap: .9rem; }
+.assistant-sheet label { font-weight: 750; font-size: clamp(1.06rem, 1.55vw, 1.35rem); }
+.assistant-sheet textarea {
+  width: 100%;
+  min-height: 6.7rem;
+  padding: .85rem 1rem;
+  resize: vertical;
+  border: 1px solid #828e83;
+  border-radius: .9rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+}
+
+.assistant-sheet .landing-cta { border: 0; cursor: pointer; }
+.assistant-sheet .landing-cta:disabled { cursor: default; opacity: .6; }
+.assistant-sheet :is(button, a, textarea):focus-visible,
+.assistant-suggestions button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.assistant-status, .assistant-sheet .notice { margin: 1.2rem 0 0; }
+.assistant-response { margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid #bac9bd; }
+.assistant-response h2 { margin: 0 0 .45rem; font: 600 1.7rem/1.12 Georgia, serif; }
+.assistant-answer { margin: 0; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.65; }
+.assistant-practice-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.assistant-practice-links a {
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  min-width: 7.3rem;
+  padding: .5rem .75rem;
+  border-radius: .55rem;
+  color: var(--green);
+  background: var(--mint);
+  font-weight: 750;
+  text-decoration: none;
+}
+.assistant-practice-links .guide-handshape { width: 4.2rem; }
+
+.assistant-sources { margin-top: 1.15rem; }
+.assistant-sources h3 { margin: 0 0 .3rem; font-size: .9rem; }
+.assistant-sources ul { display: grid; gap: .2rem; margin: 0; padding: 0; list-style: none; }
+.assistant-sources a { color: var(--green); text-underline-offset: .16em; }
+.assistant-practice-links a:hover { text-decoration: underline; }
+
+@media (max-width: 740px) {
+  .assistant-layout { grid-template-columns: minmax(0, 1fr); }
+  .assistant-intro h1 em { display: inline; }
+  .assistant-intro > p { margin: 1rem 0 1.4rem; }
+}
+
+@media (max-width: 400px) {
+  .assistant-intro h1 { font-size: clamp(2.55rem, 12vw, 3.1rem); }
+}

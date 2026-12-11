@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import hero from "./assets/signing-portrait.png";
 import stickers from "./assets/sign-stickers.png";
 import communication from "./assets/communication-collage.png";
@@ -10,23 +10,7 @@ const steps = [
   { title: "Spell a message", description: "Put your signs together to spell a word or a sentence.", href: "#spell", action: "Open Spell", mark: "↗" },
 ];
 
-const assistantTopics = [
-  {
-    question: "No hand detected?",
-    answer: "Move back until your wrist and all your fingers are visible. Face the light, hold your hand still, and take another photo.",
-  },
-  {
-    question: "Wrong letter?",
-    answer: "Compare your thumb, folded fingers, and palm direction with the sign you’re practicing. Adjust one detail, then take a new photo.",
-  },
-  {
-    question: "Where should I start?",
-    answer: "Open Progress and pick a letter. Try signing it in Practice, then check your photo. A correct result adds one point.",
-  },
-];
-
 export default function Home() {
-  const [topicIndex, setTopicIndex] = useState(0);
   return (
     <main className="landing">
       <section className="landing-hero" aria-labelledby="landing-title">
@@ -108,18 +92,12 @@ export default function Home() {
               <span className="folder-tab">Quick help</span>
               <div>
                 <h3>Learning Assistant</h3>
-                <p>Pick a question for a quick tip before your next attempt.</p>
-                <div className="assistant-topics" role="group" aria-label="Practice questions">
-                  {assistantTopics.map(({ question }, index) => (
-                    <button type="button" key={question} aria-pressed={topicIndex === index} onClick={() => setTopicIndex(index)}>
-                      {question}
-                    </button>
-                  ))}
-                </div>
+                <p>Compare two letters, fix a camera attempt, or ask what to practice when a sign feels tricky.</p>
+                <a href="#assistant">Ask the assistant <span aria-hidden="true">↗</span></a>
               </div>
-              <div className="assistant-note" aria-live="polite">
-                <strong>{assistantTopics[topicIndex].question}</strong>
-                <p>{assistantTopics[topicIndex].answer}</p>
+              <div className="assistant-note">
+                <strong>Try asking</strong>
+                <p>How do I tell R and U apart?</p>
               </div>
             </article>
           </div>

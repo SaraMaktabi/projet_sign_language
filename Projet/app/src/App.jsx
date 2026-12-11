@@ -1,22 +1,30 @@
 import React, { useEffect, useRef, useState } from "react";
 import Home from "./Home.jsx";
+import LearningAssistant from "./LearningAssistant.jsx";
 import LetterGuide, { handshapeTip } from "./LetterGuide.jsx";
 import PracticeNotes from "./PracticeNotes.jsx";
 import PhotoInput from "./PhotoInput.jsx";
 import Progress from "./Progress.jsx";
 import SpellMessage from "./SpellMessage.jsx";
+import handshapes from "../../corpus/asl-lessons.json";
 
-const LETTERS = "ABCDEFGHIKLMNOPQRSTUVWXY";
+const LETTERS = Object.keys(handshapes).join("");
 
 function chooseLetter(previous) {
   const available = LETTERS.replace(previous, "");
   return available[Math.floor(Math.random() * available.length)];
 }
 
+function guideLetterFromHash(hash) {
+  const match = /^#alphabet\/([A-Z])$/.exec(hash);
+  return match && LETTERS.includes(match[1]) ? match[1] : null;
+}
+
 function currentMode(hash) {
-  if (hash === "#exercice" || hash === "#alphabet") return "learning";
+  if (hash === "#exercice" || hash === "#alphabet" || guideLetterFromHash(hash)) return "learning";
   if (hash === "#progression") return "progress";
   if (hash === "#spell" || hash === "#reconnaissance") return "spell";
+  if (hash === "#assistant" || hash.startsWith("#assistant?")) return "assistant";
   return "home";
 }
 
@@ -29,7 +37,9 @@ export default function App() {
   const [photo, setPhoto] = useState(null);
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState(null);
+  const [assistantExchange, setAssistantExchange] = useState(null);
   const currentRequest = useRef(null);
+  const guideLetter = guideLetterFromHash(hash);
 
   useEffect(() => () => currentRequest.current?.abort(), []);
 
@@ -45,15 +55,16 @@ export default function App() {
 
   useEffect(() => {
     if (hash === "#reconnaissance") window.history.replaceState(window.history.state, "", "#spell");
-    const anchor = hash === "#exercice" || hash === "#alphabet" || hash === "#parcours"
-      ? document.getElementById(hash.slice(1))
+    const sectionHash = guideLetter ? "#alphabet" : hash;
+    const anchor = ["#exercice", "#alphabet", "#parcours"].includes(sectionHash)
+      ? document.getElementById(sectionHash.slice(1))
       : null;
     if (anchor) {
       anchor.scrollIntoView();
       if (hash === "#exercice") document.getElementById("practice-title")?.focus({ preventScroll: true });
     }
     else window.scrollTo(0, 0);
-  }, [hash]);
+  }, [hash, guideLetter]);
 
   function changePhoto(nextPhoto) {
     currentRequest.current?.abort();
@@ -99,6 +110,7 @@ export default function App() {
             422: "No hand detected. Keep your whole hand in frame and try again.",
             503: "The recognition model is unavailable.",
           }[response.status] ?? "Couldn’t analyze that photo. Try again.",
+          question: response.status === 422 ? "Why can't the camera detect my hand?" : null,
         });
         return;
       }
@@ -120,6 +132,7 @@ export default function App() {
           kind: "warning",
           message: `The model recognized ${letter}. Try signing ${exercise.letter} again.`,
           tip: handshapeTip(exercise.letter),
+          question: `How do I tell ${exercise.letter} and ${letter} apart?`,
         });
       }
     } catch {
@@ -150,6 +163,7 @@ export default function App() {
             <a href="#progression" aria-current={mode === "progress" ? "page" : undefined}>Progress</a>
             <a href="#alphabet" aria-current={mode === "learning" ? "page" : undefined}>Learn &amp; Practice</a>
             <a href="#spell" aria-current={mode === "spell" ? "page" : undefined}>Spell</a>
+            <a href="#assistant" aria-current={mode === "assistant" ? "page" : undefined}>Assistant</a>
           </nav>
         </div>
       </header>
@@ -158,8 +172,21 @@ export default function App() {
         <Progress letters={LETTERS} exercise={exercise} onChooseLetter={startExercise} />
       ) : mode === "spell" ? (
         <SpellMessage letters={LETTERS} />
+      ) : mode === "assistant" ? (
+        <LearningAssistant
+          key={hash}
+          initialQuestion={new URLSearchParams(hash.slice("#assistant?".length)).get("question")?.slice(0, 500)}
+          exchange={assistantExchange}
+          onExchange={setAssistantExchange}
+          onPractice={startExercise}
+        />
       ) : <main className="learning-page">
-        <LetterGuide letters={LETTERS} practiceLetter={exercise.letter} onChooseLetter={startExercise} />
+        <LetterGuide
+          letters={LETTERS}
+          practiceLetter={exercise.letter}
+          guideLetter={guideLetter}
+          onChooseLetter={startExercise}
+        />
         <section id="exercice" className="practice-page" aria-labelledby="practice-title">
           <div className="intro practice-intro">
             <h2 id="practice-title" tabIndex={-1}>From handshape to hands-on.</h2>
@@ -185,6 +212,11 @@ export default function App() {
                   <div className={`notice ${result.kind}`}>
                     <p>{result.message}</p>
                     {result.tip && <p className="practice-result-tip">{result.tip}</p>}
+                    {result.question && (
+                      <a className="practice-notes-link" href={`#assistant?${new URLSearchParams({ question: result.question })}`}>
+                        Ask the assistant <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
                   </div>
                 ) : (
                   <p className="muted">{photo ? "Your photo is ready." : "Add a photo of your hand to get started."}</p>

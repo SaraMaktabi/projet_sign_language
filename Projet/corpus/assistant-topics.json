@@ -1,0 +1,51 @@
+[
+  {
+    "id": "photo-framing",
+    "title": "Photo practice · Hand detection",
+    "url": "#exercice",
+    "text": "If the app says no hand was detected, keep one whole hand in frame from wrist to fingertips. Face a light source and use an uncluttered background. Hold the sign still, take another photo, and select Check my sign.",
+    "keywords": "cannot see my hand, failed detection, blurry dark photo, lighting, missed fingers, cropped wrist, fingers cropped in the image, cut off fingertips, camera framing"
+  },
+  {
+    "id": "practice-feedback",
+    "title": "Photo practice · Recognition feedback",
+    "url": "#exercice",
+    "text": "If a photo is recognized as a different letter, compare your thumb placement, folded fingers, and palm direction with the target handshape. Use the camera silhouette to line up your hand and try changing one detail before taking another photo.",
+    "keywords": "misclassified, recognition wrong letter, incorrect prediction, inaccurate result, confuse handshapes, improve accuracy, align overlay"
+  },
+  {
+    "id": "camera-permission",
+    "title": "Photo practice · Camera access",
+    "url": "#exercice",
+    "text": "Select Webcam and allow camera access when your browser asks. If access is blocked, check the camera permission for this site in your browser. You can also select Upload and use a photo instead.",
+    "keywords": "webcam not opening, enable camera permissions, permission denied, camera won't turn on, camera unavailable, black video feed, blank preview, upload JPEG PNG"
+  },
+  {
+    "id": "progress",
+    "title": "Progress · Choose a letter",
+    "url": "#progression",
+    "text": "Open Progress and choose a letter to practice. Study its handshape, take or upload a photo, and select Check my sign. A correct attempt earns one point. Progress shows the letters you have completed this session.",
+    "keywords": "beginner, new here, where should I start, how do I begin, first lesson, track practice, milestones, points, score, completed exercises, get started"
+  },
+  {
+    "id": "spell-message",
+    "title": "Spell · Build a message",
+    "url": "#spell",
+    "text": "Open Spell and choose Live webcam or Photo by photo. In Live webcam, hold a letter steady until it is added, then lower your hand before signing the next one. For consecutive copies of a letter, such as the two Ls in HELLO, lower your hand between the two signs. Use Space to separate words and Undo to remove the last character.",
+    "keywords": "fingerspell a name word sentence, same letter twice, repeat double repeated letters, two Ls in HELLO, compose message, combine signs, live recognition, text"
+  },
+  {
+    "id": "moving-letters",
+    "title": "ASL University · The ASL alphabet",
+    "url": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+    "text": "J and Z are movement letters. For J, start with the I handshape and trace a J with your little finger. For Z, trace a Z with your index finger. Sign Letter recognizes 24 static handshapes from photos. You can type J and Z directly in the message box in Spell.",
+    "keywords": "dynamic letters, motion signs, missing J Z, moving letters, unsupported gestures, add J Z"
+  },
+  {
+    "id": "fingerspelling-scope",
+    "title": "Learn · The fingerspelling alphabet",
+    "url": "#alphabet",
+    "text": "Fingerspelling uses individual letter handshapes to spell names and words. Sign Letter teaches the 24 static handshapes and helps you assemble letters in Spell. Its camera recognizes individual static letters.",
+    "keywords": "full ASL translation, translate phrase, vocabulary signs, ASL grammar, words and letters, fingerspelling versus signing"
+  }
+]
