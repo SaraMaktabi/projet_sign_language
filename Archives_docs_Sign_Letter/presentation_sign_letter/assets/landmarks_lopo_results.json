@@ -1,0 +1,109 @@
+{
+  "n_images": 277,
+  "n_unreadable": 0,
+  "n_landmarks": 274,
+  "n_abstentions": 3,
+  "n_features": 267,
+  "svm_parameters": {
+    "C": 10.0,
+    "kernel": "rbf",
+    "gamma": "scale",
+    "class_weight": "balanced"
+  },
+  "folds": [
+    {
+      "person": "malak",
+      "train_people": [
+        "salma",
+        "sara",
+        "zineb"
+      ],
+      "n_train_descriptors": 165,
+      "n_test_descriptors": 109
+    },
+    {
+      "person": "salma",
+      "train_people": [
+        "malak",
+        "sara",
+        "zineb"
+      ],
+      "n_train_descriptors": 251,
+      "n_test_descriptors": 23
+    },
+    {
+      "person": "sara",
+      "train_people": [
+        "malak",
+        "salma",
+        "zineb"
+      ],
+      "n_train_descriptors": 155,
+      "n_test_descriptors": 119
+    },
+    {
+      "person": "zineb",
+      "train_people": [
+        "malak",
+        "salma",
+        "sara"
+      ],
+      "n_train_descriptors": 251,
+      "n_test_descriptors": 23
+    }
+  ],
+  "by_person": {
+    "malak": {
+      "n_images": 110,
+      "n_landmarks": 109,
+      "correct_cnn": 53,
+      "correct_svm": 86
+    },
+    "salma": {
+      "n_images": 24,
+      "n_landmarks": 23,
+      "correct_cnn": 8,
+      "correct_svm": 19
+    },
+    "sara": {
+      "n_images": 119,
+      "n_landmarks": 119,
+      "correct_cnn": 31,
+      "correct_svm": 103
+    },
+    "zineb": {
+      "n_images": 24,
+      "n_landmarks": 23,
+      "correct_cnn": 2,
+      "correct_svm": 19
+    }
+  },
+  "all_photos": {
+    "cnn": {
+      "correct": 94,
+      "accuracy": 0.33935018050541516,
+      "f1_macro": 0.3277914939986169
+    },
+    "svm": {
+      "correct": 227,
+      "accuracy": 0.8194945848375451,
+      "f1_macro": 0.8199231043512193
+    }
+  },
+  "landmarks_available": {
+    "cnn": {
+      "correct": 94,
+      "accuracy": 0.34306569343065696,
+      "f1_macro": 0.32930144337665423
+    },
+    "svm": {
+      "correct": 227,
+      "accuracy": 0.8284671532846716,
+      "f1_macro": 0.824216982987203
+    }
+  },
+  "mean_person_accuracy": {
+    "cnn": 0.28974726254138017,
+    "svm": 0.8076744334097276
+  }
+}
