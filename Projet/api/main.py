@@ -10,6 +10,7 @@ import cv2
 import numpy as np
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.staticfiles import StaticFiles
+from api.accounts import router as accounts_router
 from src.data_utils import read_photo
 from src.landmark_model import predict_landmark_letter
 from src.learning_assistant import AssistantAnswer, AssistantQuestion, answer_question, lesson_index
@@ -22,6 +23,7 @@ async def lifespan(app):
 
 
 app = FastAPI(title="Sign Letter API", lifespan=lifespan)
+app.include_router(accounts_router)
 
 
 @app.get("/health")

@@ -14,6 +14,7 @@ export default defineConfig({
     proxy: {
       "/predict": apiUrl,
       "/ask": apiUrl,
+      "/auth": { target: apiUrl, changeOrigin: false },
     },
   },
 });

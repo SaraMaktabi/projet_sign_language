@@ -95,6 +95,42 @@
 .progress-stat:first-child { background: var(--lavender); }
 .progress-stat:nth-child(2) { background: var(--peach); }
 .progress-stat:last-child { background: var(--rose); }
+.targeted-review {
+  margin-top: 1.15rem;
+  padding: clamp(1rem, 3vw, 1.55rem);
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  background: linear-gradient(105deg, var(--surface) 45%, #fff5e9);
+}
+.targeted-review-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+.targeted-review-heading h2 { font-size: clamp(1.15rem, 2vw, 1.5rem); letter-spacing: -.035em; }
+.targeted-review-heading p { margin-top: .42rem; color: var(--muted); line-height: 1.45; }
+.targeted-review-heading .progress-button { margin-top: 0; }
+.targeted-review-letters { display: flex; flex-wrap: wrap; gap: .6rem; margin: .95rem 0 0; padding: 0; list-style: none; }
+.targeted-review-letters a {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .35rem .7rem .35rem .4rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: .86rem;
+}
+.targeted-review-letters a:hover { border-color: var(--green); }
+.targeted-review-letters strong {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1;
+  border-radius: 7px;
+  background: var(--peach);
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+.review-active { color: var(--green); font-size: .86rem; font-weight: 650; }
 .progress-alphabet {
   margin-top: 1.15rem;
   padding: clamp(1rem, 3vw, 1.55rem);
@@ -120,7 +156,9 @@
   text-decoration: none;
 }
 .progress-tile.completed, .progress-tile:hover { border-color: #85bba1; background: var(--mint); }
-.progress-tile span { position: absolute; top: .15rem; right: .28rem; color: var(--green); font-size: .67rem; }
+.tile-check { position: absolute; top: .15rem; right: .28rem; color: var(--green); font-size: .67rem; }
+.tile-attempts { color: var(--muted); font-size: .7rem; line-height: 1; }
+.progress-tile:has(.tile-attempts) { align-content: center; gap: .08rem; }
 
 @media (max-width: 760px) {
   .progress-top { grid-template-columns: 1fr; }

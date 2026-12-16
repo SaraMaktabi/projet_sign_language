@@ -26,7 +26,7 @@ export default function PracticeNotes({ letter, score }) {
           <p>Visit Progress to revisit a letter or choose one you haven’t signed yet.</p>
         </div>
         <div className="practice-review-actions">
-          <strong>{score} session {score === 1 ? "point" : "points"}</strong>
+          <strong>{score} practice {score === 1 ? "point" : "points"}</strong>
           <a className="landing-cta" href="#progression">Choose a letter ↗</a>
         </div>
       </div>

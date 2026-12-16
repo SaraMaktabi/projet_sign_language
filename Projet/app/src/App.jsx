@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import AuthPage from "./AuthPage.jsx";
 import Home from "./Home.jsx";
 import LearningAssistant from "./LearningAssistant.jsx";
 import LetterGuide, { handshapeTip } from "./LetterGuide.jsx";
@@ -6,14 +7,14 @@ import PracticeNotes from "./PracticeNotes.jsx";
 import PhotoInput from "./PhotoInput.jsx";
 import Progress from "./Progress.jsx";
 import SpellMessage from "./SpellMessage.jsx";
+import { accountRequest } from "./account.js";
+import {
+  accountChangedKey, difficultLetters, isProgressChange, lockProgress,
+  practiceSummary, readProgress, recordAttempt, startRound, transferGuestProgress, writeProgress,
+} from "./practiceProgress.js";
 import handshapes from "../../corpus/asl-lessons.json";
 
 const LETTERS = Object.keys(handshapes).join("");
-
-function chooseLetter(previous) {
-  const available = LETTERS.replace(previous, "");
-  return available[Math.floor(Math.random() * available.length)];
-}
 
 function guideLetterFromHash(hash) {
   const match = /^#alphabet\/([A-Z])$/.exec(hash);
@@ -21,6 +22,7 @@ function guideLetterFromHash(hash) {
 }
 
 function currentMode(hash) {
+  if (hash === "#login" || hash === "#signup") return hash.slice(1);
   if (hash === "#exercice" || hash === "#alphabet" || guideLetterFromHash(hash)) return "learning";
   if (hash === "#progression") return "progress";
   if (hash === "#spell" || hash === "#reconnaissance") return "spell";
@@ -29,35 +31,163 @@ function currentMode(hash) {
 
 export default function App() {
   const [hash, setHash] = useState(() => window.location.hash);
+  const [account, setAccount] = useState(undefined);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [accountError, setAccountError] = useState("");
+  const sessionRequest = useRef(null);
   const mode = currentMode(hash);
-  const [exercise, setExercise] = useState(() => ({
-    letter: chooseLetter(""), round: 1, score: 0, solved: false, completed: [],
-  }));
+  const authPage = mode === "login" || mode === "signup";
+
+  useEffect(() => {
+    function followHash() { setHash(window.location.hash); }
+    window.addEventListener("hashchange", followHash);
+    return () => window.removeEventListener("hashchange", followHash);
+  }, []);
+
+  useEffect(() => {
+    async function loadSession() {
+      sessionRequest.current?.abort();
+      const controller = new AbortController();
+      sessionRequest.current = controller;
+      try {
+        const user = await accountRequest("session", { signal: controller.signal });
+        if (!controller.signal.aborted) setAccount(user);
+      } catch {
+        if (!controller.signal.aborted) setAccount((current) => current ?? null);
+      }
+    }
+    function followAccount(event) {
+      if (event.key === accountChangedKey) loadSession();
+    }
+    loadSession();
+    window.addEventListener("storage", followAccount);
+    return () => {
+      sessionRequest.current?.abort();
+      window.removeEventListener("storage", followAccount);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!authPage) return;
+    window.scrollTo(0, 0);
+    if (account) window.location.hash = "#progression";
+  }, [account, authPage, mode]);
+
+  function updateAccount(user) {
+    sessionRequest.current?.abort();
+    setAccount(user);
+    setAccountError("");
+    try {
+      window.localStorage.setItem(accountChangedKey, String(Date.now()));
+    } catch {
+      // The current tab can sign in even when browser storage is disabled.
+    }
+  }
+
+  async function signIn(action, details) {
+    const user = await accountRequest(action, { body: details });
+    if (action === "signup") await transferGuestProgress(user.id, LETTERS);
+    updateAccount(user);
+    window.location.hash = "#progression";
+  }
+
+  async function logOut() {
+    setLoggingOut(true);
+    setAccountError("");
+    try {
+      await accountRequest("logout");
+      updateAccount(null);
+    } catch (error) {
+      setAccountError(error.message);
+    } finally {
+      setLoggingOut(false);
+    }
+  }
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="shell header-content">
+          <a className="wordmark" href="#"><span className="brand-mark" aria-hidden="true">S</span>Sign Letter</a>
+          <nav className="site-nav" aria-label="Main navigation">
+            <a href="#" aria-current={mode === "home" ? "page" : undefined}>Home</a>
+            <a href="#progression" aria-current={mode === "progress" ? "page" : undefined}>Progress</a>
+            <a href="#alphabet" aria-current={mode === "learning" ? "page" : undefined}>Learn &amp; Practice</a>
+            <a href="#spell" aria-current={mode === "spell" ? "page" : undefined}>Spell</a>
+          </nav>
+          <div className="site-account">
+            {account ? (
+              <>
+                <span className="account-name" title={account.name}>{account.name}</span>
+                <button type="button" className="site-account-action" onClick={logOut} disabled={loggingOut}>
+                  {loggingOut ? "Logging out…" : "Log out"}
+                </button>
+              </>
+            ) : account === null && (
+              <>
+                <a className="site-account-link" href="#login" aria-current={mode === "login" ? "page" : undefined}>Log in</a>
+                <a className="site-account-action" href="#signup" aria-current={mode === "signup" ? "page" : undefined}>Sign up</a>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+      {accountError && <p className="shell account-error notice error" role="alert">{accountError}</p>}
+      {account === undefined ? (
+        <main className="shell account-loading" role="status">Opening Sign Letter…</main>
+      ) : authPage ? (
+        !account && <AuthPage key={mode} mode={mode} onSubmit={signIn} />
+      ) : (
+        <LearningArea
+          key={account?.id ?? "guest"} owner={account?.id ?? "guest"}
+          hash={hash} mode={mode} onReplaceHash={setHash}
+        />
+      )}
+    </>
+  );
+}
+
+function LearningArea({ owner, hash, mode, onReplaceHash }) {
+  const [exercise, setExercise] = useState(() => readProgress(owner, LETTERS));
+  const saved = useRef(exercise);
   const [photo, setPhoto] = useState(null);
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState(null);
   const [assistantPrompt, setAssistantPrompt] = useState(null);
   const currentRequest = useRef(null);
   const guideLetter = guideLetterFromHash(hash);
+  const summary = practiceSummary(exercise, LETTERS);
+  const difficult = difficultLetters(exercise, LETTERS);
 
-  useEffect(() => () => currentRequest.current?.abort(), []);
+  useEffect(() => () => {
+    currentRequest.current?.abort();
+    currentRequest.current = null;
+  }, []);
+
+  useEffect(() => { changePhoto(null); }, [mode]);
 
   useEffect(() => {
-    function followHash() {
-      const nextHash = window.location.hash;
-      if (currentMode(nextHash) !== mode) changePhoto(null);
-      setHash(nextHash);
+    function followProgress(event) {
+      if (!isProgressChange(event, owner)) return;
+      const cleared = event.newValue === null;
+      const latest = readProgress(owner, LETTERS, cleared ? undefined : saved.current);
+      if (cleared || latest.round !== saved.current.round || latest.solved !== saved.current.solved) changePhoto(null);
+      saved.current = latest;
+      setExercise(latest);
     }
-    window.addEventListener("hashchange", followHash);
-    return () => window.removeEventListener("hashchange", followHash);
-  }, [mode]);
+    window.addEventListener("storage", followProgress);
+    return () => window.removeEventListener("storage", followProgress);
+  }, [owner]);
 
   useEffect(() => {
-    if (hash === "#reconnaissance") window.history.replaceState(window.history.state, "", "#spell");
+    if (hash === "#reconnaissance") {
+      window.history.replaceState(window.history.state, "", "#spell");
+      onReplaceHash("#spell");
+    }
     if (hash === "#assistant" || hash.startsWith("#assistant?")) {
       const question = new URLSearchParams(hash.slice("#assistant?".length)).get("question")?.slice(0, 500);
       window.history.replaceState(window.history.state, "", "#");
-      setHash("");
+      onReplaceHash("");
       openAssistant(question);
       return;
     }
@@ -70,7 +200,7 @@ export default function App() {
       if (hash === "#exercice") document.getElementById("practice-title")?.focus({ preventScroll: true });
     }
     else window.scrollTo(0, 0);
-  }, [hash, guideLetter]);
+  }, [hash, guideLetter, onReplaceHash]);
 
   function openAssistant(question = "") {
     setAssistantPrompt({ question });
@@ -84,14 +214,39 @@ export default function App() {
     setResult(null);
   }
 
+  function updateProgress(update) {
+    function commit() {
+      const current = readProgress(owner, LETTERS, saved.current);
+      const next = update(current);
+      if (next !== current) writeProgress(owner, next);
+      saved.current = next;
+      setExercise(next);
+    }
+    return lockProgress(owner, commit);
+  }
+
   function startExercise(letter) {
     changePhoto(null);
-    setExercise((current) => ({
-      ...current,
-      letter: letter ?? chooseLetter(current.letter),
-      round: current.round + 1,
-      solved: false,
-    }));
+    updateProgress((current) => startRound(current, LETTERS, letter));
+  }
+
+  function startReview() {
+    changePhoto(null);
+    updateProgress((current) => {
+      const review = difficultLetters(current, LETTERS).slice(0, 5);
+      return review.length ? startRound(current, LETTERS, review[0], review) : current;
+    });
+  }
+
+  function nextExercise() {
+    if (!exercise.review.length) return startExercise();
+    changePhoto(null);
+    updateProgress((current) => {
+      const remaining = current.review.slice(1);
+      if (remaining.length) return startRound(current, LETTERS, remaining[0], remaining);
+      return { ...current, review: [] };
+    });
+    if (exercise.review.length === 1) window.location.hash = "#progression";
   }
 
   async function predict() {
@@ -129,13 +284,15 @@ export default function App() {
       if (typeof letter !== "string" || letter.length !== 1 || !LETTERS.includes(letter)) {
         throw new Error("Invalid response");
       }
+      let counted = false;
+      await updateProgress((current) => {
+        if (currentRequest.current !== controller) return current;
+        const next = recordAttempt(current, exercise.round, letter);
+        counted = next !== current;
+        return next;
+      });
+      if (!counted || currentRequest.current !== controller) return;
       if (letter === exercise.letter) {
-        setExercise((current) => ({
-          ...current,
-          solved: true,
-          score: current.score + 1,
-          completed: current.completed.includes(letter) ? current.completed : [...current.completed, letter],
-        }));
         setResult({ kind: "success", message: "Nice work! You earned 1 point." });
       } else {
         setResult({
@@ -165,20 +322,11 @@ export default function App() {
 
   return (
     <>
-      <header className="site-header">
-        <div className="shell header-content">
-          <a className="wordmark" href="#"><span className="brand-mark" aria-hidden="true">S</span>Sign Letter</a>
-          <nav className="site-nav" aria-label="Main navigation">
-            <a href="#" aria-current={mode === "home" ? "page" : undefined}>Home</a>
-            <a href="#progression" aria-current={mode === "progress" ? "page" : undefined}>Progress</a>
-            <a href="#alphabet" aria-current={mode === "learning" ? "page" : undefined}>Learn &amp; Practice</a>
-            <a href="#spell" aria-current={mode === "spell" ? "page" : undefined}>Spell</a>
-          </nav>
-        </div>
-      </header>
-
       {mode === "home" ? <Home onAskAssistant={openAssistant} /> : mode === "progress" ? (
-        <Progress letters={LETTERS} exercise={exercise} onChooseLetter={startExercise} />
+        <Progress
+          letters={LETTERS} exercise={exercise} summary={summary} difficult={difficult}
+          onChooseLetter={startExercise} onReview={startReview}
+        />
       ) : mode === "spell" ? (
         <SpellMessage letters={LETTERS} />
       ) : <main className="learning-page">
@@ -199,9 +347,12 @@ export default function App() {
             <section className="panel result-panel" aria-labelledby="result-title">
               <div className="panel-heading" aria-live="polite">
                 <h2 id="result-title">Letter to sign</h2>
+                {exercise.review.length > 0 && (
+                  <p className="review-active">Targeted review · {exercise.review.length} {exercise.review.length === 1 ? "letter" : "letters"} left</p>
+                )}
                 <div className="exercise-summary">
                   <span className="letter-tile" aria-label={`Letter ${exercise.letter}`}>{exercise.letter}</span>
-                  <div><span className="score-label">Session score</span><strong className="score">{exercise.score}</strong></div>
+                  <div><span className="score-label">Practice points</span><strong className="score">{summary.points}</strong></div>
                 </div>
                 <a className="practice-notes-link" href="#alphabet">Browse all handshapes ↗</a>
               </div>
@@ -230,13 +381,14 @@ export default function App() {
                   disabled={!photo || pending || exercise.solved}>
                   Check my sign
                 </button>
-                <button className="button button-secondary" type="button" onClick={() => startExercise()}>
-                  Next letter <span aria-hidden="true">→</span>
+                <button className="button button-secondary" type="button" onClick={nextExercise}>
+                  {exercise.review.length === 1 ? "Finish review" : exercise.review.length ? "Next review letter" : "Next letter"}{" "}
+                  <span aria-hidden="true">→</span>
                 </button>
               </div>
             </section>
           </div>
-          <PracticeNotes letter={exercise.letter} score={exercise.score} />
+          <PracticeNotes letter={exercise.letter} score={summary.points} />
         </section>
       </main>}
       <LearningAssistant prompt={assistantPrompt} onPractice={startExercise} />

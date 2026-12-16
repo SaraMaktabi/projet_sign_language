@@ -83,6 +83,12 @@ Utilise **Upload** ou **Webcam**, puis **Check my sign**. Une bonne réponse don
 un point et **Next letter** lance l’exercice suivant.
 **Spell** permet de composer un message, photo par photo ou avec la webcam en direct.
 
+**Log in** et **Sign up** utilisent des comptes stockés localement dans
+`Projet/data/accounts.sqlite3`. La page **Progress** conserve les tentatives
+dans le navigateur, par compte ou en tant qu’invité. L’inscription rattache
+la progression de l’invité au nouveau compte. Après une erreur
+de reconnaissance, **Review difficult letters** démarre une révision ciblée.
+
 Pour modifier React pendant que FastAPI tourne sur le port 8011, ouvre un second
 terminal dans `Projet/app`.
 
