@@ -127,9 +127,14 @@ class AccountRoute(APIRoute):
 
 router = APIRouter(prefix="/auth", tags=["accounts"], route_class=AccountRoute)
 same_origin = [Depends(require_same_origin)]
+FOREIGN_ORIGIN = {"description": "Requête envoyée depuis une autre origine (autre site)."}
+INVALID_FORM = {"description": "Email invalide, nom vide ou mot de passe hors de 8 à 128 caractères."}
 
 
-@router.post("/signup", status_code=201, dependencies=same_origin)
+@router.post(
+    "/signup", status_code=201, dependencies=same_origin, summary="Créer un compte et ouvrir une session",
+    responses={403: FOREIGN_ORIGIN, 409: {"description": "Un compte utilise déjà cet email."}, 422: INVALID_FORM},
+)
 def signup(form: Registration, request: Request, response: Response) -> Session:
     user = User(id=uuid4().hex, name=form.name)
     password = PASSWORDS.hash(form.password)
@@ -147,7 +152,10 @@ def signup(form: Registration, request: Request, response: Response) -> Session:
     return Session(user=user)
 
 
-@router.post("/login", dependencies=same_origin)
+@router.post(
+    "/login", dependencies=same_origin, summary="Se connecter",
+    responses={401: {"description": "Email ou mot de passe incorrect."}, 403: FOREIGN_ORIGIN, 422: INVALID_FORM},
+)
 def login(form: Credentials, request: Request, response: Response) -> Session:
     with database() as db:
         row = db.execute(
@@ -164,7 +172,7 @@ def login(form: Credentials, request: Request, response: Response) -> Session:
     return Session(user=user)
 
 
-@router.get("/session")
+@router.get("/session", summary="Utilisateur de la session en cours (null si aucun)")
 def current_session(request: Request, response: Response) -> Session:
     response.headers["Cache-Control"] = "no-store"
     token = request.cookies.get(COOKIE)
@@ -180,7 +188,7 @@ def current_session(request: Request, response: Response) -> Session:
     return Session(user=User(id=row["id"], name=row["name"]) if row else None)
 
 
-@router.post("/logout", status_code=204, dependencies=same_origin)
+@router.post("/logout", status_code=204, dependencies=same_origin, summary="Fermer la session", responses={403: FOREIGN_ORIGIN})
 def logout(request: Request, response: Response) -> None:
     token = request.cookies.get(COOKIE)
     if token:
