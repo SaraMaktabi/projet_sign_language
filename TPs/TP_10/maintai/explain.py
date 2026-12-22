@@ -8,7 +8,7 @@ Usage : python -m maintai.explain
         python -m maintai.explain --temperature 72.5 --vibration 6.1 --charge 85 --heures 15000
 """
 import argparse
-import math  # noqa: F401  (TP10 · sprint 2 : math.exp pour la sigmoïde)
+import math
 import sys
 
 import joblib
@@ -23,7 +23,8 @@ def importance_globale(model) -> dict:
     """Le coefficient de chaque variable standardisée : l'effet d'un écart-type sur le logit."""
     # TP10 · sprint 2 : le classifieur est model.named_steps["clf"] ; ses coefficients sont dans clf.coef_[0],
     #   dans l'ordre de FEATURES. Rendre {variable: coefficient arrondi à 3 chiffres}.
-    raise NotImplementedError("TP10 · sprint 2 : importance_globale")
+    clf = model.named_steps["clf"]
+    return {f: round(float(c), 3) for f, c in zip(FEATURES, clf.coef_[0])}
 
 
 def importance_permutation(model, X, y, n_repeats: int = 10) -> dict:
@@ -41,7 +42,19 @@ def contributions(model, releve: dict) -> dict:
     #   4. rendre {"base": ..., "contributions": {...}, "logit": ..., "probabilite": ...}
     #      contributions triées de la plus forte à la plus faible en valeur absolue ;
     #      base, contributions et logit arrondis à 3 chiffres, probabilité à 4
-    raise NotImplementedError("TP10 · sprint 2 : contributions")
+    clf = model.named_steps["clf"]
+    z = model.named_steps["scale"].transform(pd.DataFrame([releve])[FEATURES])[0]
+    contrib = {f: float(c * v) for f, c, v in zip(FEATURES, clf.coef_[0], z)}
+    base = float(clf.intercept_[0])
+    logit = base + sum(contrib.values())
+    probabilite = 1 / (1 + math.exp(-logit))
+    triees = dict(sorted(contrib.items(), key=lambda kv: abs(kv[1]), reverse=True))
+    return {
+        "base": round(base, 3),
+        "contributions": {f: round(v, 3) for f, v in triees.items()},
+        "logit": round(logit, 3),
+        "probabilite": round(probabilite, 4),
+    }
 
 
 def main(argv: list[str] | None = None) -> None:
