@@ -1,6 +1,6 @@
 # ADR 003 : une API FastAPI qui reçoit la photo en fichier et répond par des codes HTTP distincts
 
-Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi
+Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi, Mouad Raji
 
 ## Contexte
 Le navigateur doit envoyer une photo (upload ou image de la webcam toutes les 550 ms en mode Spell) et

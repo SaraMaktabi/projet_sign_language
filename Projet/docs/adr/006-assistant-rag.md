@@ -1,6 +1,6 @@
 # ADR 006 : un assistant qui cite les fiches du cours ; le LLM choisit des phrases, il ne les écrit pas
 
-Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi
+Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi, Mouad Raji
 
 ## Contexte
 L'assistant répond aux questions des débutants (« R vs U ? », « pourquoi la caméra ne voit pas ma main ? »).

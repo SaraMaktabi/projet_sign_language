@@ -7,7 +7,7 @@ un assistant répond à ses questions à partir de fiches de cours.
 Modèle de l'application : points de la main (MediaPipe) + SVM, **81,95 %** sur des personnes jamais
 vues. Pourquoi ce modèle et pas un CNN : [`docs/adr/001-modele-de-reconnaissance.md`](docs/adr/001-modele-de-reconnaissance.md).
 
-Équipe : Malak Zahid, Sara Maktabi, Badreddine Iksi.
+Équipe : Malak Zahid, Sara Maktabi, Badreddine Iksi, Mouad Raji.
 
 ## Prérequis
 - Python **3.13** (vérifié avec 3.13.12) ;

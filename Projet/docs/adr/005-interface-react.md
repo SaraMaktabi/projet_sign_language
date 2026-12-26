@@ -1,6 +1,6 @@
 # ADR 005 : une interface React servie par FastAPI, plutôt que Streamlit
 
-Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi
+Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi, Mouad Raji
 
 ## Contexte
 L'apprenant doit filmer sa main en direct, voir la lettre ajoutée à son message, et passer d'un exercice à

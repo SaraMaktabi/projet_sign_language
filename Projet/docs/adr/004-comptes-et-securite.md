@@ -1,6 +1,6 @@
 # ADR 004 : des comptes avec cookie de session plutôt qu'une clé API
 
-Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi
+Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi, Mouad Raji
 
 ## Contexte
 Au TP2, l'API était protégée par une clé partagée (`X-API-Key`). Sign Letter est utilisée directement dans

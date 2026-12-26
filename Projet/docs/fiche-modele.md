@@ -1,6 +1,6 @@
 # Fiche du modèle : SVM sur les points de la main (`models/landmarks_svm.joblib`)
 
-Date : 22/12/2026 · Équipe : Malak Zahid, Sara Maktabi, Badreddine Iksi · Version : 1.0.0
+Date : 22/12/2026 · Équipe : Malak Zahid, Sara Maktabi, Badreddine Iksi, Mouad Raji · Version : 1.0.0
 
 ## Usage prévu
 - **Pour** : un apprenant qui s'entraîne à l'alphabet manuel ASL et veut savoir si sa main forme la lettre

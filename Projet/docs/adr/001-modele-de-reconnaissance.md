@@ -1,6 +1,6 @@
 # ADR 001 : reconnaître la lettre à partir des points de la main (SVM), pas des pixels (CNN)
 
-Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi
+Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi, Mouad Raji
 
 ## Contexte
 L'application doit reconnaître une des 24 lettres statiques de l'ASL sur la photo ou la webcam d'un apprenant

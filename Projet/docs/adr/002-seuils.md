@@ -1,6 +1,6 @@
 # ADR 002 : les seuils de l'application, leur origine et leur mesure
 
-Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi
+Date : 22/12/2026 · Auteurs : Malak Zahid, Sara Maktabi, Badreddine Iksi, Mouad Raji
 
 ## Contexte
 Plusieurs nombres décident du comportement de Sign Letter : quand une main est « vue », quand une réponse

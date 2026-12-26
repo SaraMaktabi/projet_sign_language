@@ -1,131 +1,134 @@
 # Canvas — Sign Letter
 ## Reconnaissance de lettres en langue des signes et assistant d’apprentissage
 
-**Groupe :projet_sign_language** …  ·  **Membres :maktabi sara / IKSI Badreddine / ZAHID Malak / ** …  ·  **Date :10/11/2026** …
+**Groupe :** projet_sign_language  ·  **Membres :** Sara Maktabi, Badreddine Iksi, Malak Zahid, Mouad Raji  ·  **Date :** 10/11/2026 (mis à jour le 26/12/2026)
 
 ## 1. Contexte et utilisateurs
 
-- **Organisation ou situation :** Contexte éducatif et apprentissage de la langue des signes. Le projet vise à faciliter l’apprentissage de l’alphabet manuel de l’American Sign Language (ASL) grâce à la reconnaissance automatique des gestes réalisés devant une caméra.
-- **Utilisateur principal :** Apprenant débutant en langue des signes souhaitant s’entraîner à reconnaître et à reproduire les lettres de l’alphabet ASL.
-- **Utilisateurs secondaires :** Enseignants et formateurs en langue des signes.
+- **Organisation ou situation :** apprentissage en autonomie de l’alphabet manuel de l’American Sign Language (ASL). L’apprenant forme une lettre devant sa webcam ou envoie une photo, et l’application lui dit quelle lettre elle reconnaît.
+- **Utilisateur principal :** apprenant débutant qui s’entraîne à former les lettres de l’alphabet ASL.
+- **Utilisateurs secondaires :** enseignants et formateurs qui proposent l’outil comme complément à leurs cours.
 
 ## 2. Problème et décision
 
-- **Décision que l’utilisateur prend avec le système :** Déterminer si le geste réalisé correspond à la lettre souhaitée, identifier la lettre reconnue et décider s’il doit corriger son geste ou passer à l’exercice suivant.
-- **Fréquence :** À chaque exercice ou tentative d’apprentissage, potentiellement plusieurs fois par session.
+- **Décision que l’utilisateur prend avec le système :** corriger son geste et recommencer, ou passer à la lettre suivante.
+- **Fréquence :** à chaque tentative, donc plusieurs fois par session.
 - **Conséquence d’une erreur, et pour qui :**
-  - Une mauvaise reconnaissance peut induire l’apprenant en erreur et lui faire mémoriser une mauvaise correspondance entre un geste et une lettre.
-  - Une lettre non reconnue peut décourager l’apprenant et perturber son apprentissage.
-  - Les enseignants peuvent perdre confiance dans l’outil si les prédictions sont peu fiables.
+  - **Geste faux accepté :** l’apprenant mémorise un mauvais signe. C’est l’erreur la plus grave.
+  - **Geste juste refusé :** l’apprenant corrige un geste correct et se décourage.
+  - **Erreurs répétées :** l’enseignant perd confiance dans l’outil.
 
 ## 3. Approche par sous-problème
 
 | Sous-problème | Approche (règles / ML / DL / LLM / RAG) | Pourquoi pas une approche plus simple ? |
 |---|---|---|
-| Préparation et exploration des images | Data Mining, Pandas et NumPy | Une inspection manuelle ne permet pas d’analyser efficacement les distributions, les déséquilibres et les variations des images. |
-| Reconnaissance des 24 lettres statiques | Deep Learning (CNN) | Les règles fixes et les méthodes classiques sont peu adaptées à la diversité des formes, positions et orientations des mains. |
-| Évaluation de la généralisation | Évaluation ML : séparation des données, validation et tests par groupes de personnes si les identifiants sont disponibles | Une simple accuracy sur une séparation aléatoire peut surestimer les performances sur de nouvelles personnes. |
-| Assistant d’apprentissage | LLM + RAG | Des réponses prédéfinies sont moins flexibles. Le RAG permet de rechercher des informations dans un corpus pédagogique avant de formuler une réponse contextualisée. |
-| Communication entre l’interface et les modèles | API | Une API sépare les modèles de l’interface et facilite l’intégration des fonctionnalités. |
+| Détecter la main | DL pré-entraîné (MediaPipe, 21 points) | Isoler la main du fond par segmentation (GrabCut) n’a fait gagner que 1,5 point au CNN sur nos photos. |
+| Reconnaître les 24 lettres statiques | ML : descripteur géométrique de 267 valeurs + SVM | La baseline (lettre la plus fréquente) n’atteint que 3,61 %. Un CNN sur les pixels, plus complexe, n’obtient que 33,94 % sur nos photos. |
+| Valider une lettre en webcam | Règle : 3 réponses identiques d’affilée | Accepter chaque image isolée écrirait des lettres pendant le passage d’un signe à l’autre. |
+| Répondre sur une lettre, une comparaison ou un mot | Règles : affichage direct de la fiche | C’est déjà l’approche la plus simple : aucun LLM, donc aucune position de doigt inventée. |
+| Répondre aux autres questions | RAG extractif : recherche dans les fiches, puis le LLM choisit les phrases utiles | La recherche seule affiche la fiche entière. Elle sert de repli si le LLM est indisponible. |
 
 ## 4. Données
 
 | Jeu de données | Source et licence | Volume | Données personnelles ? |
 |---|---|---|---|
-| Sign Language MNIST | Kaggle — licence CC0 (Public Domain), selon la fiche du dataset | 27 455 images d’entraînement et 7 172 images de test ; 24 classes | Pas de données directement identifiantes dans le jeu fourni ; images de mains |
-| Corpus pédagogique complémentaire | Ressources pédagogiques documentées sur l’alphabet ASL | À constituer selon les besoins du RAG | Non, si les ressources publiques retenues ne contiennent pas de données personnelles |
-| Images complémentaires collectées (optionnel) | Captures volontaires auprès de participants | À définir | Potentiellement oui ; consentement et protection nécessaires |
+| Sign Language MNIST | [Kaggle](https://www.kaggle.com/datasets/datamunge/sign-language-mnist), licence CC0 selon la fiche du jeu | 27 455 images d’entraînement et 7 172 de test, 24 classes | Pas de données directement identifiantes : images de mains en 28 × 28, niveaux de gris |
+| Photos réelles | Prises par l’équipe, usage limité au projet | 277 photos de 4 personnes (110, 119, 24 et 24) | **Oui** : consentement et protection nécessaires |
+| Corpus de l’assistant | Fiches du projet (`corpus/`) | 63 fiches : 24 lettres et 39 sujets (comparaisons, mots à épeler, aide, bases) | Non |
 
-**Caractéristiques de Sign Language MNIST :**
-- Images en niveaux de gris de 28 × 28 pixels.
-- 24 classes correspondant aux lettres statiques de A à Y, sauf J et Z.
-- J et Z sont absentes car elles nécessitent un mouvement.
-
-**Limite importante :** le dataset ne fournit pas de séparation fiable par identité des signataires. Il ne suffit donc pas, à lui seul, pour affirmer que le modèle généralise à de nouvelles personnes. Une évaluation complémentaire sur des volontaires non présents dans l’entraînement serait nécessaire pour mesurer cet aspect.
-
-Source : [Sign Language MNIST — Kaggle](https://www.kaggle.com/datasets/datamunge/sign-language-mnist).
+- **Rôle de chaque jeu :** Sign Language MNIST entraîne le CNN de comparaison. Les photos réelles entraînent et évaluent le SVM de l’application.
+- **J et Z sont absentes**, car ces lettres demandent un mouvement.
+- **Limite de Sign Language MNIST :** le jeu n’identifie pas les signataires et montre des mains déjà recadrées. Un bon score sur ce jeu ne prouve donc pas que le modèle fonctionne avec une nouvelle personne.
 
 ## 5. Métriques, baseline et critères d’acceptation
 
-- **Baseline et son résultat :**
-  - Baseline 1 : classificateur naïf prédisant systématiquement la classe majoritaire (`DummyClassifier`). Son résultat sera calculé sur le jeu de test.
-  - Baseline 2 : CNN simple servant de référence pour comparer d’éventuelles architectures améliorées.
-  - Une prédiction aléatoire uniforme aurait une accuracy théorique de 4,17 % (1/24).
+- **Métrique principale :** exactitude (accuracy) sur une personne absente de l’entraînement, en LOPO (*leave one person out*). Une photo sans main détectée compte comme une erreur.
+- **Métriques secondaires :** F1-score macro, exactitude par personne, matrice de confusion.
+- **Baseline et son résultat :** prédire toujours la lettre la plus fréquente donne 2,01 % sur Sign Language MNIST et 3,61 % sur nos photos. Le hasard donnerait 4,17 % (1/24).
 
-- **Métrique principale :** Accuracy, pour mesurer la proportion globale de lettres correctement reconnues parmi les 24 classes.
-- **Métriques secondaires :**
-  - Precision, Recall et F1-score macro.
-  - Matrice de confusion pour repérer les lettres fréquemment confondues.
-  - Temps moyen de prédiction pour évaluer la fluidité de l’application.
+| Modèle | Test Sign Language MNIST | Photos réelles (277) |
+|---|---:|---:|
+| Baseline : lettre la plus fréquente | 2,01 % | 3,61 % |
+| CNN simple | 91,23 % | — |
+| CNN amélioré | 99,44 % | 33,94 % |
+| CNN adapté sur les autres personnes (LOPO) | — | 40,1 % |
+| **SVM sur les points de la main (LOPO), modèle retenu** | — | **81,95 %** (F1 macro 82,0 %) |
 
-**Critères d’acceptation proposés :**
-1. Atteindre une accuracy d’au moins 90 % sur le jeu de test officiel de Sign Language MNIST.
-2. Obtenir un F1-score macro d’au moins 90 % sur ce même jeu de test.
-3. Comparer le CNN à la baseline et documenter les erreurs à l’aide d’une matrice de confusion.
-4. Évaluer séparément la généralisation à des personnes non présentes dans les données d’entraînement, si un jeu complémentaire avec identifiants de participants est constitué.
-5. L’assistant pédagogique doit fournir des réponses pertinentes fondées sur le corpus documentaire retenu.
+**Critères d’acceptation :**
 
-Ces seuils sont des objectifs à atteindre et non des performances déjà obtenues.
+| Critère | Résultat | Statut |
+|---|---|---|
+| CNN : exactitude ≥ 90 % sur le test Sign Language MNIST | 99,44 % | Atteint |
+| CNN : F1 macro ≥ 90 % sur le même test | 99,47 % | Atteint |
+| SVM : exactitude LOPO ≥ 80 % | 81,95 % | Atteint |
+| SVM : au moins 50 points au-dessus de la baseline | + 78 points | Atteint |
+| Assistant : n’affiche que des phrases du corpus, avec leurs sources | Vérifié par les tests automatiques | Atteint |
+| Assistant : retrouve la bonne fiche sur des questions écrites par d’autres personnes (hit@k) | Pas encore mesuré | À faire |
 
-## 6. Architecture prévue (après la séance 5)
+Les deux premiers critères datent du canvas initial. Le CNN les atteint, mais échoue sur nos photos : c’est pourquoi les critères LOPO ont été ajoutés. Le seuil de 80 % a été fixé après la mesure ; il sert à détecter une régression.
 
-L’architecture comporte deux modules complémentaires : un système de reconnaissance visuelle et un assistant pédagogique. Une API permet leur intégration dans une interface utilisateur.
+## 6. Architecture
 
-### A. Module de reconnaissance des lettres
+```
+Interface React (webcam, photo, question)
+                 |
+            API FastAPI
+                 |
+   +-------------+--------------+--------------------+
+   |                            |                    |
+Reconnaissance              Assistant             Comptes
+MediaPipe -> descripteur    Recherche -> fiche    SQLite
+-> SVM -> lettre            ou LLM -> phrases
+```
 
-1. **Entrée :** image de la main provenant d’une caméra ou importée par l’utilisateur.
-2. **Prétraitement :** redimensionnement en 28 × 28 pixels et normalisation.
-3. **Classification :** modèle CNN entraîné sur les 24 classes de Sign Language MNIST.
-4. **Sortie :** lettre prédite et score de confiance.
+- **Reconnaissance (`POST /predict/landmarks`) :** photo → 21 points de la main → 267 valeurs (coordonnées, distances, angles) → SVM → lettre. Sans main détectée, l’API renvoie une erreur 422 au lieu d’une lettre au hasard.
+- **Assistant (`POST /ask`) :** question → recherche dans les 63 fiches → réponse avec ses sources. Si Ollama est absent, la fiche retrouvée est affichée telle quelle.
+- **Comptes (`/auth`) :** facultatifs. Un invité peut utiliser la reconnaissance et l’assistant.
+- **Interface :** exercices par lettre (Learn & Practice), composition d’un message (Spell), suivi (Progress) et assistant en bulle.
+- **Comparaison (`POST /predict`) :** le CNN reste disponible dans l’API, mais l’interface ne l’utilise pas.
 
-### B. Module assistant d’apprentissage
-
-1. **Entrée :** question de l’apprenant.
-2. **Recherche documentaire :** récupération des passages pertinents dans le corpus pédagogique à l’aide du RAG.
-3. **Génération :** LLM qui formule une réponse à partir du contexte récupéré.
-4. **Sortie :** explication ou information pédagogique accompagnée, si possible, de ses sources.
-
-### C. Intégration
-
-- **Backend/API :** reçoit les requêtes de l’interface et appelle le module de reconnaissance ou l’assistant pédagogique.
-- **Interface utilisateur :** permet de soumettre une image ou d’utiliser la caméra, de consulter la lettre prédite, de réaliser des exercices et de poser des questions à l’assistant.
-
-## 7. Choix technologiques (après la séance 5)
+## 7. Choix technologiques
 
 | Besoin | Outil | Justification |
 |---|---|---|
-| Manipulation des données | Python, Pandas, NumPy | Exploration et préparation des données |
-| Traitement d’images | OpenCV | Capture et prétraitement des images |
-| Développement du CNN | TensorFlow / Keras | Construction, entraînement et évaluation du réseau de neurones |
-| Évaluation | Scikit-learn | Baseline, métriques et matrices de confusion |
-| Backend | FastAPI | Exposer les fonctionnalités via une API |
-| Assistant IA | LLM | Compréhension des questions et génération de réponses |
-| Recherche documentaire | ChromaDB + Sentence Transformers | Indexation vectorielle et recherche sémantique pour le RAG |
-| Interface utilisateur | Streamlit | Développement rapide d’une interface interactive |
-| Gestion du code | Git et GitHub | Collaboration et suivi du développement en équipe |
+| Détection de la main | MediaPipe Hand Landmarker | Donne 21 points sans entraînement de notre part |
+| Lecture et traitement des images | OpenCV, NumPy | Décodage et préparation des photos |
+| Modèle de l’application, métriques | scikit-learn | SVM entraîné en quelques secondes, sans GPU |
+| CNN de comparaison | TensorFlow / Keras | Construction et entraînement des réseaux |
+| API | FastAPI | Validation des entrées et documentation automatique |
+| Interface | React + Vite | Webcam en continu ; Streamlit relance tout le script à chaque interaction |
+| Recherche de l’assistant | TF-IDF (scikit-learn) + embeddings `qwen3-embedding:0.6b` | 63 fiches tiennent en mémoire : une base vectorielle serait inutile |
+| LLM | `qwen2.5:1.5b` avec Ollama | Local, gratuit, sans envoi de données à un service externe |
+| Comptes | SQLite, argon2 | Base locale et mots de passe hachés |
+| Tests et suivi du code | pytest, Git et GitHub | Détection des régressions et travail en équipe |
+
+Le détail des décisions est dans [`docs/adr/`](docs/adr/) et celui du modèle dans [`docs/fiche-modele.md`](docs/fiche-modele.md).
 
 ## 8. Risques, éthique et confidentialité
 
-1. **Biais des données :** le dataset peut ne pas représenter suffisamment la diversité des morphologies des mains, des carnations et des conditions de prise de vue. Le modèle risque donc d’être moins performant sur certains utilisateurs.
-2. **Généralisation :** les performances sur les images du dataset ne garantissent pas les mêmes résultats avec de nouvelles personnes, de nouveaux éclairages ou différents arrière-plans.
-3. **Confidentialité :** les images capturées par la caméra peuvent contenir des informations permettant d’identifier les personnes. Leur collecte et leur stockage nécessitent le consentement des participants.
-4. **Sécurité des données :** les images et les informations collectées doivent être protégées contre les accès non autorisés.
-5. **Fiabilité des prédictions :** une mauvaise classification peut induire l’apprenant en erreur. Le système doit afficher un score de confiance et permettre de recommencer l’exercice.
-6. **Limites du LLM :** l’assistant peut générer des informations incorrectes. Le RAG doit privilégier des sources pédagogiques fiables et permettre de retrouver les documents utilisés.
-7. **Accessibilité et inclusion :** le système repose uniquement sur l’ASL et ne représente pas toutes les langues des signes ni leurs particularités culturelles et linguistiques.
-8. **Responsabilité et usage :** le projet est un outil d’apprentissage complémentaire. Il ne doit pas être présenté comme un traducteur professionnel ni comme un substitut à un enseignant en langue des signes.
+| Risque | Mesure prise ou prévue |
+|---|---|
+| **Biais :** 4 personnes seulement, donc peu de diversité de mains, de carnations et de lieux | Résultats publiés par personne ; élargir le groupe de volontaires |
+| **Score optimiste :** les réglages ont été choisis sur les 277 photos qui servent à l’évaluation | Limite annoncée ; constituer un jeu de test séparé |
+| **Lettre fausse sans avertissement :** le SVM ne donne pas de score de confiance | Pas de réponse sans main détectée, vote sur 3 images en webcam, possibilité de recommencer |
+| **Main gauche :** peut être moins bien reconnue, effet non mesuré | À évaluer avec des volontaires gauchers |
+| **Photos des participants :** données personnelles | À faire : recueillir le consentement écrit et retirer les photos du dépôt Git public |
+| **Images des utilisateurs** | Traitées en mémoire par l’API, sans enregistrement |
+| **Réponse inventée par le LLM** | Il choisit des phrases du corpus et n’en rédige aucune |
+| **Comptes** | Mots de passe et jetons de session hachés, cookie inaccessible au JavaScript |
+| **Usage abusif :** outil pris pour un traducteur ou un moyen de noter un élève | Usage limité à l’entraînement ; ne remplace pas un enseignant |
 
 ## 9. Limites et hors périmètre
 
-- Reconnaissance limitée aux 24 lettres statiques de l’alphabet ASL.
-- Les lettres J et Z sont exclues, car elles nécessitent des mouvements.
-- Le système ne reconnaît pas des mots, des phrases ou des conversations complètes.
-- La reconnaissance des expressions faciales, des mouvements du corps et des composantes grammaticales de la langue des signes n’est pas prise en charge.
-- Le projet ne couvre pas les autres langues des signes (LSM, LSF, etc.).
-- L’assistant pédagogique ne remplace pas un enseignant et ses réponses restent limitées au corpus documentaire disponible.
-- La traduction en temps réel de conversations entre personnes sourdes et entendantes est hors périmètre.
-- Le déploiement sur une application mobile ou une infrastructure industrielle n’est pas prévu dans cette version.
+**Limites actuelles**
+- Une seule main par image, bien visible : une main de profil, coupée ou aux doigts cachés peut donner une lettre fausse.
+- Les lettres à poing fermé (A, E, M, N, S, T) se ressemblent et ne diffèrent que par la position du pouce.
+- La reconnaissance en webcam a été essayée à la main, mais pas mesurée.
+- L’assistant ne répond qu’à partir de ses 63 fiches.
 
----
-
-**Équipe :** 3 étudiants.
+**Hors périmètre**
+- Reconnaissance de J et Z, qui demandent un mouvement ; l’assistant explique seulement comment les former.
+- Mots signés, phrases, grammaire et expressions du visage. Le mode Spell épelle un mot lettre par lettre.
+- Autres langues des signes (LSF, LSM, etc.).
+- Traduction de conversations en temps réel.
+- Application mobile et mise en production à grande échelle.
