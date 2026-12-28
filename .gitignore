@@ -4,6 +4,10 @@ __pycache__/
 .pytest_cache/
 data/*.csv
 models/
+# Le SVM de Sign Letter (520 Ko) est suivi : Docker et la CI en ont besoin
+!Projet/models/
+Projet/models/*
+!Projet/models/landmarks_svm.joblib
 Projet/data/accounts.sqlite3*
 .env
 dist/

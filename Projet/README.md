@@ -36,6 +36,9 @@ npm.cmd run build
 cd ..
 ```
 
+Autre possibilité : installer seulement ce qu'il faut à l'application et aux tests, sans Jupyter, avec
+`python -m pip install -e ".[dev]"` (paquet décrit dans `pyproject.toml`) à la place des deux lignes `pip install`.
+
 TensorFlow prend plusieurs minutes à s'installer. Si PowerShell bloque l'activation :
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
@@ -90,7 +93,7 @@ démarrage de l'API.
 ## 5. Lancer avec Docker
 
 Il faut Docker Desktop, sans Python ni Node.js. `models/landmarks_svm.joblib` doit être présent
-(il est exclu de Git : voir la section 3 pour le régénérer).
+(voir la section 3 pour le régénérer).
 
 ```powershell
 docker compose up --build -d     # construire et démarrer
@@ -113,6 +116,12 @@ python -m pytest
 Résultat attendu sans `data/real/` : **118 passed, 1 skipped**. Le test sauté est l'évaluation LOPO
 sur les photos réelles (environ 1 minute quand `data/real/` est présent).
 Tests rapides seulement : `python -m pytest -m "not slow"`.
+
+## Intégration continue
+
+`.github/workflows/sign-letter.yml` se lance à chaque push ou pull request qui touche `Projet/` : ruff, tests,
+compilation de l'interface, puis construction et démarrage de l'image Docker. Un tag `sign-letter-v*`
+publie en plus l'image sur `ghcr.io`.
 
 ## Documentation
 

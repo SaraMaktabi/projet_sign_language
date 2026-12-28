@@ -1,5 +1,4 @@
 import os, json
-import numpy as np
 from tensorflow import keras
 from src.preprocess import preprocess_image
 

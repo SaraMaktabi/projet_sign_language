@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sign-letter"
+version = "1.0.0"
+description = "Apprentissage de l'alphabet manuel ASL : reconnaissance de lettres et assistant"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+authors = [
+    { name = "Malak Zahid" },
+    { name = "Sara Maktabi" },
+    { name = "Badreddine Iksi" },
+    { name = "Mouad Raji" },
+]
+# Une seule liste de versions pour le paquet, Docker et la CI
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff==0.17.8"]
+
+[tool.setuptools]
+packages = ["api", "src", "scripts"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements-docker.txt"] }
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+# Erreurs réelles seulement : syntaxe, noms inconnus, imports et variables inutiles
+select = ["E9", "F"]
