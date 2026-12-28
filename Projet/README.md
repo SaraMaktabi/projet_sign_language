@@ -82,9 +82,29 @@ ollama pull qwen2.5:1.5b
 ollama pull qwen3-embedding:0.6b
 ```
 
-Ollama doit tourner sur `http://127.0.0.1:11434` avant le démarrage de l'API.
+Pour changer de modèle : `Copy-Item .env.example .env`, modifier `.env`, puis redémarrer l'API.
 
-## 5. Tester
+Ollama doit tourner sur `http://127.0.0.1:11434` (ou à l'adresse `SIGN_LETTER_OLLAMA_URL`) avant le
+démarrage de l'API.
+
+## 5. Lancer avec Docker
+
+Il faut Docker Desktop, sans Python ni Node.js. `models/landmarks_svm.joblib` doit être présent
+(il est exclu de Git : voir la section 3 pour le régénérer).
+
+```powershell
+docker compose up --build -d     # construire et démarrer
+docker compose logs -f           # suivre les journaux
+docker compose down              # arrêter (les comptes sont conservés)
+```
+
+- Application : http://localhost:8000. Pour un autre port : `$env:SIGN_LETTER_PORT = "8001"` avant `up`.
+- Utiliser `localhost`, pas l'adresse IP : le navigateur n'autorise la webcam que sur `localhost` ou en HTTPS.
+- Les comptes sont dans le volume `accounts`. `docker compose down -v` les efface.
+- Les photos de `data/real/` et la base locale des comptes n'entrent pas dans l'image (`.dockerignore`).
+- Ollama n'est pas utilisé avec Docker : l'assistant affiche directement les fiches.
+
+## 6. Tester
 
 ```powershell
 python -m pytest

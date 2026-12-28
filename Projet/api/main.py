@@ -7,6 +7,11 @@ from typing import Literal
 
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
+from dotenv import load_dotenv
+
+# Avant les imports du projet : ils lisent les variables SIGN_LETTER_*.
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+
 import cv2
 import numpy as np
 from fastapi import FastAPI, File, UploadFile, HTTPException

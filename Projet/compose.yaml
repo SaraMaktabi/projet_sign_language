@@ -1,0 +1,13 @@
+services:
+  sign-letter:
+    build: .
+    image: sign-letter
+    ports:
+      # localhost seulement : le navigateur n'autorise la webcam que sur localhost ou en HTTPS
+      - "127.0.0.1:${SIGN_LETTER_PORT:-8000}:8000"
+    volumes:
+      - accounts:/accounts
+    restart: unless-stopped
+
+volumes:
+  accounts:

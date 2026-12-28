@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, StringConstraints
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 
-OLLAMA_URL = "http://127.0.0.1:11434"
+OLLAMA_URL = os.getenv("SIGN_LETTER_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 CHAT_MODEL = os.getenv("SIGN_LETTER_CHAT_MODEL", "qwen2.5:1.5b")
 EMBED_MODEL = os.getenv("SIGN_LETTER_EMBED_MODEL", "qwen3-embedding:0.6b")
 LETTER_PAIR = re.compile(

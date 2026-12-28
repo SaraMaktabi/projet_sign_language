@@ -34,6 +34,6 @@ Option 3, avec l'option 4 comme repli automatique :
 - Coût : aucun appel payant ; un appel local de 20 s maximum par question, et aucun appel pour les questions
   sur une lettre, une comparaison ou un mot.
 - **Limites** : réponses moins fluides qu'un texte rédigé ; les seuils de recherche ont été réglés à la main
-  sur les questions des tests, sans jeu d'évaluation séparé (hit@k du TP8 à mesurer, voir ADR 002) ;
-  l'adresse d'Ollama est écrite en dur (`127.0.0.1:11434`), à passer en variable d'environnement avant
-  Docker.
+  sur les questions des tests, sans jeu d'évaluation séparé (hit@k du TP8 à mesurer, voir ADR 002).
+- L'adresse d'Ollama se règle avec `SIGN_LETTER_OLLAMA_URL` (`http://127.0.0.1:11434` par défaut).
+  La version Docker n'utilise pas Ollama : l'assistant y affiche directement les fiches (option 4).
