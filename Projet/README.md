@@ -101,7 +101,7 @@ Tests rapides seulement : `python -m pytest -m "not slow"`.
 | [`docs/fiche-modele.md`](docs/fiche-modele.md) | usage prévu, données, mesures face à la baseline, seuils, limites |
 | [`docs/adr/`](docs/adr/) | une décision par fichier, avec ses options et ses chiffres |
 | http://127.0.0.1:8000/docs | documentation de l'API générée par FastAPI |
-| `docs/Rapport_technique_Sign_Letter_Malak_Zahid.pdf` | rapport final |
+| `docs/Rapport_Sign_Letter.pdf` | rapport final |
 | [`INITGUID.md`](INITGUID.md) | guide détaillé : mode développement du front, corpus de l'assistant |
 
 Décisions : [001 modèle](docs/adr/001-modele-de-reconnaissance.md) ·
