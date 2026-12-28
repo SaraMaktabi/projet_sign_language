@@ -9,6 +9,9 @@ models/
 Projet/models/*
 !Projet/models/landmarks_svm.joblib
 Projet/data/accounts.sqlite3*
+# Suivi MLflow local (se recrée avec « dvc repro --force »)
+Projet/mlflow.db*
+Projet/mlartifacts/
 .env
 dist/
 node_modules/

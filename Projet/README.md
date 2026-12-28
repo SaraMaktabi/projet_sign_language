@@ -68,6 +68,23 @@ Il faut `data/real/` avec au moins une photo par lettre. Le script écrit `model
 le recharge et vérifie qu'il donne les mêmes prédictions. Redémarrez l'API ensuite.
 Les CNN se réentraînent avec `notebooks/02` à `03b`.
 
+### Suivre les entraînements et les photos (MLflow et DVC)
+
+```powershell
+python -m pip install -e ".[dev,suivi]"
+dvc remote add --local -d prive <dossier privé de l'équipe>   # une seule fois par poste
+dvc pull                                                      # récupérer les 277 photos
+dvc repro                                                     # entraîner puis évaluer, si quelque chose a changé
+mlflow ui --backend-store-uri sqlite:///mlflow.db             # http://127.0.0.1:5000
+```
+
+- **DVC** : Git ne garde que l'empreinte des photos (`data/real.dvc`). Les photos sont dans un dossier privé,
+  jamais sur GitHub. `dvc.yaml` relie photos → modèle → évaluation et `dvc.lock` note les versions utilisées.
+- **MLflow** : `scripts/suivi_mlflow.py` enregistre la baseline, le CNN (score recopié du notebook 04), le SVM livré
+  et deux autres valeurs de `C`, avec l'empreinte des photos. Le modèle livré est `sign-letter-svm`, alias `livre`.
+- `metrics.json` contient les résultats du modèle livré. `mlflow.db` et `mlartifacts/` restent sur le poste.
+- Après un ajout de photos : `dvc add data/real`, `dvc repro`, `dvc push`, puis commit.
+
 ## 4. Lancer
 
 ```powershell

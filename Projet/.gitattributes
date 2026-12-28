@@ -1,0 +1,5 @@
+# Mêmes fins de ligne partout : DVC compare les fichiers octet par octet
+*.py text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.lock text eol=lf
