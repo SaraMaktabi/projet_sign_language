@@ -1,0 +1,31 @@
+# photos -> modèle livré -> évaluation. « dvc repro » ne relance que ce qui a changé.
+stages:
+  train:
+    cmd: python -m scripts.train_landmarks
+    deps:
+      - data/real
+      - data/hand_landmarker.task
+      - data/idx_to_letter.json
+      - scripts/train_landmarks.py
+      - src/data_utils.py
+      - src/hand_geometry.py
+      - src/landmark_model.py
+      - src/preprocess.py
+    outs:
+      # Reste dans Git : Docker et la CI en ont besoin
+      - models/landmarks_svm.joblib:
+          cache: false
+          persist: true
+  evaluate:
+    cmd: python -m scripts.suivi_mlflow
+    deps:
+      - data/real
+      - models/landmarks_svm.joblib
+      - scripts/suivi_mlflow.py
+      - src/data_utils.py
+      - src/hand_geometry.py
+      - src/landmark_model.py
+      - src/preprocess.py
+    metrics:
+      - metrics.json:
+          cache: false

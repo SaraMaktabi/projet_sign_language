@@ -1,0 +1,12 @@
+{
+  "n_images": 277,
+  "n_persons": 4,
+  "accuracy": 0.33935018050541516,
+  "f1_macro": 0.3277914939986169,
+  "accuracy_by_person": {
+    "malak": 0.4818,
+    "salma": 0.3333,
+    "sara": 0.2605,
+    "zineb": 0.0833
+  }
+}

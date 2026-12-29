@@ -1,0 +1,210 @@
+.site-account {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .75rem;
+  min-width: 9rem;
+  white-space: nowrap;
+}
+.site-account-link, .site-account-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  color: var(--green);
+  font-size: .86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.site-account-link:hover, .site-account-link[aria-current="page"] { text-decoration: underline; text-underline-offset: .22rem; }
+.site-account-action {
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--mint);
+}
+.site-account-action:hover, .site-account-action[aria-current="page"] { background: var(--mint-deep); }
+.account-name {
+  max-width: 8.3rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-weight: 650;
+  font-size: .86rem;
+  text-overflow: ellipsis;
+}
+.account-error { margin-top: .75rem; }
+.account-loading { padding-block: 2rem; color: var(--muted); }
+
+.account-page {
+  min-height: calc(100svh - var(--header-height));
+  display: grid;
+  align-items: center;
+  padding: clamp(1.25rem, 5vw, 4.25rem) clamp(1rem, 5vw, 4rem);
+  background:
+    radial-gradient(ellipse at 4% 13%, var(--lavender), transparent 50%),
+    radial-gradient(ellipse at 95% 88%, var(--peach), transparent 52%),
+    var(--surface);
+}
+.account-layout {
+  width: min(100%, 1050px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: stretch;
+}
+.account-story {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid #bcd6c4;
+  border-radius: 26px 0 0 26px;
+  padding: clamp(1.5rem, 4vw, 2.7rem) clamp(1.4rem, 4vw, 2.7rem) .8rem;
+  background:
+    radial-gradient(ellipse at 78% 89%, var(--peach), transparent 63%),
+    linear-gradient(150deg, var(--mint), #fffdf7 77%);
+}
+.account-story::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background-image: linear-gradient(#73957c23 1px, transparent 1px),
+    linear-gradient(90deg, #73957c23 1px, transparent 1px);
+  background-size: 31px 31px;
+  mask-image: linear-gradient(transparent 22%, #000 100%);
+}
+.account-story-copy { position: relative; z-index: 1; }
+.account-story h2 {
+  max-width: 11ch;
+  font-size: clamp(2.1rem, 4.6vw, 4.05rem);
+  line-height: 1;
+  letter-spacing: -.065em;
+  color: var(--green);
+}
+.account-story p { max-width: 34ch; margin-top: .85rem; color: var(--muted); line-height: 1.5; }
+.account-art {
+  position: relative;
+  width: min(92%, 360px);
+  margin: .3rem auto 0;
+}
+.account-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.account-orbit {
+  position: absolute;
+  inset: 11% 20% 9% 17%;
+  border: 1px solid #33965c82;
+  border-radius: 50%;
+  transform: rotate(-26deg);
+}
+.account-orbit-second { inset: 16% 24% 5% 23%; transform: rotate(21deg); }
+.account-orbit::after {
+  position: absolute;
+  top: 24%;
+  right: 2%;
+  width: .48rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #69bc87;
+  content: "";
+}
+.account-orbit-second::after { top: auto; bottom: 8%; right: 14%; background: #c4a5e9; }
+.account-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(1.55rem, 4.6vw, 3.25rem);
+  border: 1px solid var(--border);
+  border-left: 0;
+  border-radius: 0 26px 26px 0;
+  background: var(--surface);
+  box-shadow: 18px 18px 52px #25382b0d;
+}
+.account-heading h1 { font-size: clamp(1.95rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.06em; }
+.account-heading p { margin: .6rem 0 1.45rem; color: var(--muted); line-height: 1.5; }
+.account-form { display: grid; gap: .98rem; }
+.account-field {
+  display: grid;
+  gap: .38rem;
+  min-width: 0;
+  font-weight: 650;
+  font-size: .93rem;
+}
+.account-field input {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: .68rem .8rem;
+  border: 1px solid #b9cec0;
+  border-radius: 10px;
+  background: #f9fcf9;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 450;
+}
+.account-field input:focus { outline: 2px solid var(--green); outline-offset: 2px; }
+.account-field p { color: var(--muted); font-size: .8rem; font-weight: 500; }
+.password-control { position: relative; }
+.password-control input { padding-right: 4.5rem; }
+.password-toggle {
+  position: absolute;
+  right: .32rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: .4rem .52rem;
+  min-width: 3.15rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.account-submit { display: flex; justify-content: space-between; align-items: center; margin-top: .18rem; }
+.account-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  padding-top: 1rem;
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  font-size: .87rem;
+  color: var(--muted);
+}
+.account-links a { color: var(--green); font-weight: 700; text-underline-offset: .2rem; }
+.account-links .account-guest { font-weight: 600; }
+
+@media (max-width: 760px) {
+  .site-header .header-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .25rem .6rem;
+    padding-block: .6rem .45rem;
+  }
+  .header-content .site-nav { grid-column: 1 / -1; grid-row: 2; gap: .25rem 1rem; }
+  .site-account { min-width: 0; gap: .55rem; }
+  .account-layout { grid-template-columns: 1fr; max-width: 520px; }
+  .account-card { grid-row: 1; border: 1px solid var(--border); border-radius: 21px 21px 0 0; }
+  .account-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    align-items: center;
+    gap: .5rem;
+    border-top: 0;
+    border-radius: 0 0 21px 21px;
+    padding: 1rem;
+  }
+  .account-story h2 { font-size: clamp(1.15rem, 4.5vw, 1.8rem); }
+  .account-story p { font-size: .84rem; }
+  .account-art { width: 100%; }
+}
+@media (max-width: 380px) {
+  .header-content .wordmark { gap: .45rem; font-size: 1.05rem; }
+  .site-account { gap: .4rem; }
+  .account-name { max-width: 4.6rem; }
+  .site-account-action { padding-inline: .45rem; }
+}

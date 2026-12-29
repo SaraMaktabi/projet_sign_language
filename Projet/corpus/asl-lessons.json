@@ -1,0 +1,146 @@
+{
+  "A": {
+    "center": 243,
+    "top": 36,
+    "description": "Close your fingers into a fist. Rest your thumb along the index-finger side.",
+    "tip": "Keep the thumb beside the fist. S places it across the front."
+  },
+  "B": {
+    "center": 458,
+    "top": 36,
+    "description": "Hold four straight fingers together and fold your thumb across your palm.",
+    "tip": "Keep the four fingers side by side."
+  },
+  "C": {
+    "center": 706,
+    "top": 36,
+    "description": "Curve your fingers and thumb toward each other, leaving an opening.",
+    "tip": "Keep the tips apart. Closing the opening gives you O."
+  },
+  "D": {
+    "center": 946,
+    "top": 36,
+    "description": "Point your index finger upward. Curl the remaining fingers to meet your thumb.",
+    "tip": "Check that only the index finger points up."
+  },
+  "E": {
+    "center": 1160,
+    "top": 36,
+    "description": "Fold your thumb across your palm and curl your four fingertips toward it.",
+    "tip": "Keep your fingertips bent inward toward the thumb."
+  },
+  "F": {
+    "center": 1379,
+    "top": 36,
+    "description": "Touch your index fingertip to your thumb and extend the other three fingers.",
+    "tip": "Look for a small circle between the thumb and index finger."
+  },
+  "G": {
+    "center": 1604,
+    "top": 36,
+    "description": "Extend the thumb and index finger sideways, with a gap between them. Curl the other fingers.",
+    "tip": "Keep the pair pointing sideways. Q turns them down."
+  },
+  "H": {
+    "center": 306,
+    "top": 587,
+    "description": "Extend the index and middle fingers together and point them sideways.",
+    "tip": "U uses a similar shape with those fingers pointing upward."
+  },
+  "I": {
+    "center": 585,
+    "top": 587,
+    "description": "Extend your little finger upward, with the other fingers folded.",
+    "tip": "Hold the shape still. J adds a movement."
+  },
+  "K": {
+    "center": 1088,
+    "top": 587,
+    "description": "Lift your index finger, angle your middle finger out, and bring your thumb between them toward the middle finger.",
+    "tip": "Look for the thumb between the two raised fingers."
+  },
+  "L": {
+    "center": 1340,
+    "top": 587,
+    "description": "Point your index finger upward and extend your thumb to the side.",
+    "tip": "Leave an open corner between the thumb and index finger."
+  },
+  "M": {
+    "center": 1598,
+    "top": 587,
+    "description": "Tuck your thumb under the index, middle and ring fingers.",
+    "tip": "Count three fingers over the thumb. N uses two."
+  },
+  "N": {
+    "center": 266,
+    "top": 1125,
+    "description": "Tuck your thumb under the index and middle fingers.",
+    "tip": "Count two fingers over the thumb. M uses three."
+  },
+  "O": {
+    "center": 513,
+    "top": 1125,
+    "description": "Bring your curved fingertips together with your thumb to make a round opening.",
+    "tip": "Let the fingertips meet the thumb. C leaves a gap."
+  },
+  "P": {
+    "center": 820,
+    "top": 1125,
+    "description": "Make the K handshape and turn it so the middle finger points downward.",
+    "tip": "Keep the thumb near the middle finger as you turn your hand."
+  },
+  "Q": {
+    "center": 1134,
+    "top": 1125,
+    "description": "Make the G handshape, then point the index finger and thumb downward.",
+    "tip": "The direction is the clue: downward for Q, sideways for G."
+  },
+  "R": {
+    "center": 1376,
+    "top": 1125,
+    "description": "Cross your middle finger over your upright index finger. Fold your ring and little fingers down.",
+    "tip": "Check that the two raised fingers cross. Side by side, they look like U."
+  },
+  "S": {
+    "center": 1585,
+    "top": 1125,
+    "description": "Make a fist with your thumb lying across the front of the folded fingers.",
+    "tip": "A keeps the thumb alongside the fist."
+  },
+  "T": {
+    "center": 245,
+    "top": 1671,
+    "description": "Fold your fingers into a fist with the tip of your thumb between the index and middle fingers.",
+    "tip": "Check that the thumb tip shows between those first two fingers."
+  },
+  "U": {
+    "center": 455,
+    "top": 1671,
+    "description": "Hold your index and middle fingers upright and touching side by side. Fold the other two fingers.",
+    "tip": "Keep the fingers together. Crossing them gives R; spreading them gives V."
+  },
+  "V": {
+    "center": 667,
+    "top": 1671,
+    "description": "Extend your index and middle fingers upward with a gap between them.",
+    "tip": "The gap distinguishes V from U."
+  },
+  "W": {
+    "center": 882,
+    "top": 1671,
+    "description": "Raise your index, middle and ring fingers. Bring the little finger and thumb together.",
+    "tip": "Check that three fingers are raised."
+  },
+  "X": {
+    "center": 1118,
+    "top": 1671,
+    "description": "Curl your index finger into a hook while keeping the other fingers folded.",
+    "tip": "Make the bend in the index finger visible."
+  },
+  "Y": {
+    "center": 1394,
+    "top": 1671,
+    "description": "Extend your thumb and little finger. Fold the three middle fingers.",
+    "tip": "Show both extended fingers clearly in your photo."
+  }
+}

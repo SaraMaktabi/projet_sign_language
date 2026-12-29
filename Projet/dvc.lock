@@ -1,0 +1,80 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python -m scripts.train_landmarks
+    deps:
+    - path: data/hand_landmarker.task
+      hash: md5
+      md5: 15318430ea3851670fe9914116a9cfad
+      size: 7819105
+    - path: data/idx_to_letter.json
+      hash: md5
+      md5: 46be3026a7f08013e3b0df709353bcc7
+      size: 254
+    - path: data/real
+      hash: md5
+      md5: e4790149d5184133235de261a5c31a33.dir
+      size: 20980518
+      nfiles: 277
+    - path: scripts/train_landmarks.py
+      hash: md5
+      md5: f370221e8b021b7dac2dc22ca9507609
+      size: 2069
+    - path: src/data_utils.py
+      hash: md5
+      md5: 51bd495cd12699c278d08eafa0254ca4
+      size: 2193
+    - path: src/hand_geometry.py
+      hash: md5
+      md5: 6f8cdd4a8f01ff02edb673109aabd148
+      size: 1446
+    - path: src/landmark_model.py
+      hash: md5
+      md5: 9b78123ddaf1f91d7572993e5a1aa22a
+      size: 1194
+    - path: src/preprocess.py
+      hash: md5
+      md5: d52c93135d259522226fa6739818290c
+      size: 2256
+    outs:
+    - path: models/landmarks_svm.joblib
+      hash: md5
+      md5: 91bf8ea981296415eaa9155fd887bc18
+      size: 530591
+  evaluate:
+    cmd: python -m scripts.suivi_mlflow
+    deps:
+    - path: data/real
+      hash: md5
+      md5: e4790149d5184133235de261a5c31a33.dir
+      size: 20980518
+      nfiles: 277
+    - path: models/landmarks_svm.joblib
+      hash: md5
+      md5: 91bf8ea981296415eaa9155fd887bc18
+      size: 530591
+    - path: scripts/suivi_mlflow.py
+      hash: md5
+      md5: 06523c7825863bbbc6ccba5d3a9aca74
+      size: 5927
+    - path: src/data_utils.py
+      hash: md5
+      md5: 51bd495cd12699c278d08eafa0254ca4
+      size: 2193
+    - path: src/hand_geometry.py
+      hash: md5
+      md5: 6f8cdd4a8f01ff02edb673109aabd148
+      size: 1446
+    - path: src/landmark_model.py
+      hash: md5
+      md5: 9b78123ddaf1f91d7572993e5a1aa22a
+      size: 1194
+    - path: src/preprocess.py
+      hash: md5
+      md5: d52c93135d259522226fa6739818290c
+      size: 2256
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 0bb23a52c947ab7800f27b086ff1664d
+      size: 255

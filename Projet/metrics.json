@@ -1,0 +1,11 @@
+{
+  "photos": 277,
+  "mains_detectees": 274,
+  "lopo_correct": 227,
+  "lopo_accuracy": 0.8195,
+  "lopo_f1_macro": 0.8199,
+  "accuracy_personne_1": 0.7917,
+  "accuracy_personne_2": 0.7917,
+  "accuracy_personne_3": 0.7818,
+  "accuracy_personne_4": 0.8655
+}

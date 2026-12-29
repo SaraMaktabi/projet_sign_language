@@ -1,0 +1,85 @@
+{
+  "model": "cnn_final.keras",
+  "n_images": 277,
+  "n_unreadable": 0,
+  "parameters": {
+    "reps": 20,
+    "n_mnist_train": 5000,
+    "epochs": 5,
+    "learning_rate": 0.0001,
+    "batch_size": 64,
+    "seed": 42
+  },
+  "folds": [
+    {
+      "person": "malak",
+      "train_people": [
+        "salma",
+        "sara",
+        "zineb"
+      ],
+      "n_real_train": 167,
+      "n_test": 110,
+      "correct_before": 53,
+      "correct_after": 49,
+      "accuracy_before": 0.4818181818181818,
+      "accuracy_after": 0.44545454545454544,
+      "f1_macro_before": 0.4567362421529088,
+      "f1_macro_after": 0.4078425713719831
+    },
+    {
+      "person": "salma",
+      "train_people": [
+        "malak",
+        "sara",
+        "zineb"
+      ],
+      "n_real_train": 253,
+      "n_test": 24,
+      "correct_before": 8,
+      "correct_after": 12,
+      "accuracy_before": 0.3333333333333333,
+      "accuracy_after": 0.5,
+      "f1_macro_before": 0.27777777777777773,
+      "f1_macro_after": 0.4472222222222222
+    },
+    {
+      "person": "sara",
+      "train_people": [
+        "malak",
+        "salma",
+        "zineb"
+      ],
+      "n_real_train": 158,
+      "n_test": 119,
+      "correct_before": 31,
+      "correct_after": 43,
+      "accuracy_before": 0.2605042016806723,
+      "accuracy_after": 0.36134453781512604,
+      "f1_macro_before": 0.18573278573278573,
+      "f1_macro_after": 0.2974435286935287
+    },
+    {
+      "person": "zineb",
+      "train_people": [
+        "malak",
+        "salma",
+        "sara"
+      ],
+      "n_real_train": 253,
+      "n_test": 24,
+      "correct_before": 2,
+      "correct_after": 7,
+      "accuracy_before": 0.08333333333333333,
+      "accuracy_after": 0.2916666666666667,
+      "f1_macro_before": 0.027777777777777776,
+      "f1_macro_after": 0.19722222222222222
+    }
+  ],
+  "mean_person_accuracy_before": 0.28974726254138017,
+  "mean_person_accuracy_after": 0.39961643748408454,
+  "overall_accuracy_before": 0.33935018050541516,
+  "overall_accuracy_after": 0.4007220216606498,
+  "overall_f1_macro_before": 0.3277914939986169,
+  "overall_f1_macro_after": 0.3714953615910172
+}

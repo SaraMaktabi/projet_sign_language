@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.csv
+models/
+# Le SVM de Sign Letter (520 Ko) est suivi : Docker et la CI en ont besoin
+!Projet/models/
+Projet/models/*
+!Projet/models/landmarks_svm.joblib
+Projet/data/accounts.sqlite3*
+# Suivi MLflow local (se recrée avec « dvc repro --force »)
+Projet/mlflow.db*
+Projet/mlartifacts/
+.env
+dist/
+node_modules/
+build/
+*.egg-info/
+TP_5/

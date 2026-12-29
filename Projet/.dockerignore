@@ -1,0 +1,17 @@
+# Liste blanche : tout est exclu sauf ce dont l'application a besoin.
+# Les photos personnelles (data/real) et la base des comptes n'entrent jamais dans l'image.
+*
+!requirements-docker.txt
+!api/*.py
+!src/*.py
+!corpus/*.json
+!app/index.html
+!app/package.json
+!app/package-lock.json
+!app/vite.config.js
+!app/src
+!app/public
+!models/landmarks_svm.joblib
+!data/cnn_final.keras
+!data/hand_landmarker.task
+!data/idx_to_letter.json
